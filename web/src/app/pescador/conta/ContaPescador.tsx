@@ -136,7 +136,7 @@ export function ContaPescador() {
   return (
     <main className="pb-6">
       <header className="relative overflow-hidden rounded-b-[2rem] bg-marinho px-4 pb-5 pt-4 text-branco">
-        <MarcaDaguaVerOPeso />
+        <MarcaDaguaVerOPeso compacta />
         <div className="relative flex items-center justify-between gap-3">
           <Link
             href="/pescador"
@@ -232,9 +232,6 @@ export function ContaPescador() {
               <h3 className="text-lg font-extrabold text-tinta">Pix</h3>
               <span className="rounded-full bg-azul-claro px-3 py-1 text-sm font-bold text-azul">Em breve</span>
             </div>
-            <p className="mt-2 text-base text-suave">
-              Transferências e recebimentos via Pix real estão em breve. Na demonstração, o pagamento simulado das reservas já entra no saldo disponível.
-            </p>
           </section>
         )}
 
@@ -244,9 +241,6 @@ export function ContaPescador() {
               <h3 className="text-lg font-extrabold text-tinta">Comprovantes</h3>
               <span className="rounded-full bg-azul-claro px-3 py-1 text-sm font-bold text-azul">Em breve</span>
             </div>
-            <p className="mt-2 text-base text-suave">
-              Comprovantes individuais de venda e pagamento para baixar ou compartilhar estão em breve.
-            </p>
           </section>
         )}
 
@@ -256,9 +250,6 @@ export function ContaPescador() {
               <h3 className="text-lg font-extrabold text-tinta">Crédito Pronaf</h3>
               <span className="rounded-full bg-azul-claro px-3 py-1 text-sm font-bold text-azul">Em breve</span>
             </div>
-            <p className="mt-2 text-base text-suave">
-              Linha de crédito rural oficial voltada para custeio e equipamento da pesca artesanal; informações guiadas estarão disponíveis em breve.
-            </p>
           </section>
         )}
 
@@ -330,9 +321,6 @@ export function ContaPescador() {
         {aba === "adiantar" && (
           <section aria-live="polite" className="cartao mt-4 p-4">
             <h3 className="text-lg font-extrabold text-tinta">Adiantar viagem</h3>
-            <p className="mt-1 text-sm text-suave">
-              Adiantamento simulado (demonstração). Parceiro financeiro a definir.
-            </p>
             {elegiveisAdiantar.length > 0 ? (
               <ul className="mt-3 flex flex-col gap-2">
                 {elegiveisAdiantar.map((r) => (
@@ -354,7 +342,7 @@ export function ContaPescador() {
               </ul>
             ) : (
               <p className="mt-2 text-base text-suave">
-                Nenhum pedido pendente disponível para adiantamento agora.
+                Nenhum pedido para adiantar.
               </p>
             )}
             {adiantamentos.length > 0 && (
@@ -365,15 +353,6 @@ export function ContaPescador() {
             )}
           </section>
         )}
-
-        <section className="mt-4 rounded-3xl border border-borda bg-marinho-claro/55 p-4 text-sm text-tinta">
-          <p>
-            <strong>Adiantamento só da viagem.</strong> Até R$ 100 por saída, descontado no Pix da entrega.
-          </p>
-          <p className="mt-1 text-suave">
-            Adiantamento simulado (demonstração). Parceiro financeiro a definir.
-          </p>
-        </section>
       </div>
     </main>
   );

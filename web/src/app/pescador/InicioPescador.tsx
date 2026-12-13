@@ -172,9 +172,6 @@ export function InicioPescador() {
               <p className="mt-2 font-titulo text-xl font-extrabold text-branco">
                 Nenhum pedido reservado para amanhã ainda
               </p>
-              <p className="mt-1 text-base text-branco">
-                Quando um comprador reservar na vitrine do Ver-o-Peso, o pedido aparece aqui.
-              </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link
                   href="/pescador/pedidos"

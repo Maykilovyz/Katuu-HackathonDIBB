@@ -244,10 +244,7 @@ export function DetalhePedidoPescador() {
         {reserva.adiantamento_em && reserva.adiantamento_valor != null && (
           <section className="mt-3 rounded-3xl border border-azul/30 bg-azul-claro p-4">
             <p className="text-base font-extrabold text-tinta">
-              Adiantamento simulado registrado: {formatarReais(reserva.adiantamento_valor)}
-            </p>
-            <p className="mt-1 text-sm text-tinta">
-              Adiantamento simulado (demonstração). Parceiro financeiro a definir.
+              Adiantado: {formatarReais(reserva.adiantamento_valor)}
             </p>
           </section>
         )}
@@ -263,9 +260,6 @@ export function DetalhePedidoPescador() {
           {reserva.status === "cancelada" ? (
             <div className="cartao p-5 text-center">
               <p className="text-lg font-extrabold text-tinta">Reserva cancelada</p>
-              <p className="mt-1 text-base text-suave">
-                Os quilos voltaram para o agendamento e nada foi cobrado do comprador.
-              </p>
               <Link href="/pescador/pedidos" className="botao-secundario mt-4 min-h-12 text-base">
                 Voltar para pedidos
               </Link>
@@ -288,7 +282,7 @@ export function DetalhePedidoPescador() {
                 >
                   <Icone nome="check" tamanho={22} espessura={2.5} className="shrink-0 text-turquesa-forte" />
                   <p className="text-base font-bold">
-                    Pedido confirmado por você. Aguardando a coleta e conferência do lote.
+                    Pedido confirmado
                   </p>
                 </div>
               ) : (
@@ -303,9 +297,6 @@ export function DetalhePedidoPescador() {
                 </button>
               )}
 
-              <p className="mt-4 text-center text-sm text-suave">
-                Se o lote não sair, você avisa aqui e a reserva é cancelada sem custo para o comprador.
-              </p>
 
               <button
                 type="button"

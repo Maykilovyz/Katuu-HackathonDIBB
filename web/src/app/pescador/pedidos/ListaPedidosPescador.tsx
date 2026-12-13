@@ -47,7 +47,7 @@ export function ListaPedidosPescador() {
   return (
     <main className="pb-6">
       <header className="relative overflow-hidden rounded-b-[2rem] bg-marinho px-4 pb-5 pt-4 text-branco">
-        <MarcaDaguaVerOPeso />
+        <MarcaDaguaVerOPeso compacta />
         <div className="relative flex items-center justify-between gap-3">
           <Link
             href="/pescador"
@@ -77,9 +77,6 @@ export function ListaPedidosPescador() {
         {reservas.length === 0 ? (
           <div className="cartao p-6 text-center">
             <p className="text-lg font-bold text-tinta">Nenhum pedido agendado ainda</p>
-            <p className="mt-1 text-base text-suave">
-              Quando alguém reservar o peixe de {painel.produtor.nome} na vitrine, o pedido aparece aqui.
-            </p>
             {painel.proximo_agendamento && (
               <div className="mt-4 rounded-2xl bg-fundo p-4 text-left">
                 <p className="text-sm font-bold text-azul">Próximo agendamento na vitrine</p>
