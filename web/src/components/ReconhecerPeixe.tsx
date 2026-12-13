@@ -287,20 +287,21 @@ export function ReconhecerPeixe({
 
   const inputsOcultos = (
     <>
+      {/* Ocultos: abertos pelos botões "Tirar foto" e "Galeria" (que têm o rótulo visível). */}
       <input
         ref={inputCameraRef}
         type="file"
         accept="image/*"
         capture="environment"
         onChange={(e) => void processarArquivo(e.target.files?.[0])}
-        className="sr-only"
+        hidden
       />
       <input
         ref={inputGaleriaRef}
         type="file"
         accept="image/*"
         onChange={(e) => void processarArquivo(e.target.files?.[0])}
-        className="sr-only"
+        hidden
       />
     </>
   );
