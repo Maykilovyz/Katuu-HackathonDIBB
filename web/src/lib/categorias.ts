@@ -15,7 +15,7 @@ export const rotuloCategoria = (c: Categoria) => CATEGORIAS.find((x) => x.valor 
 export const TIPOS_PRODUTOR: { valor: TipoProdutor; rotulo: string }[] = [
   { valor: "pescador", rotulo: "Pescador(a)" },
   { valor: "agricultor", rotulo: "Agricultor(a) familiar" },
-  { valor: "ribeirinho", rotulo: "Ribeirinho(a)" },
+  { valor: "ribeirinho", rotulo: "Produtor(a)" },
   { valor: "extrativista", rotulo: "Extrativista" },
 ];
 

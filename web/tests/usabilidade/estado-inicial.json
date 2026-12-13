@@ -1,0 +1,6 @@
+{
+  "cookies": [],
+  "origins": [
+    { "origin": "http://localhost:3000", "localStorage": [{ "name": "katuu_pular_escolha", "value": "1" }] }
+  ]
+}

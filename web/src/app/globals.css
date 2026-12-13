@@ -202,3 +202,14 @@
   z-index: 0;
   font: inherit;
 }
+
+/* Escolha inicial (components/EscolhaPerfil): até escolher, só ela aparece no Início */
+html[data-perfil] .escolha-inicial {
+  display: none;
+}
+html:not([data-perfil]) .conteudo-inicio {
+  display: none;
+}
+html:not([data-perfil]) body:has(.escolha-inicial) nav[aria-label="Navegação principal"] {
+  display: none;
+}

@@ -81,6 +81,7 @@ web/src/
     produtor/                       cadastro + painel do Fecha o Dia (pedidos ao vivo)
     produtor/nova-oferta/           "Que peixe sobrou hoje?": só peixe inteiro
     produtor/[id]/                  perfil público, o que está à venda, avaliações
+    page.tsx                        Início de quem compra; antes dele, a tela de escolha (components/EscolhaPerfil)
     pescador/                       app do pescador (demonstração): escolha do pescador + Início
       layout.tsx, componentes.tsx   barra de baixo própria (Início, Pedidos, Conta, Viagem) e peças comuns
       dados.ts, usePescadorDemo.ts  chamadas às funções demo_* e pescador escolhido (guardado no aparelho)
@@ -157,9 +158,12 @@ Migração `20261214030000_area_pescador.sql`, telas em `web/src/app/pescador/` 
 
 ```bash
 cd web
-npm run test:usabilidade            # 288 verificações em 2 celulares simulados
+npm run test:usabilidade            # 296 verificações em 2 celulares simulados
 npm run test:usabilidade:relatorio
 ```
+
+Os testes pulam a primeira tela ("Olá! Quem é você?") com `storageState: tests/usabilidade/estado-inicial.json`
+(localStorage `katuu_pular_escolha`); ela tem testes próprios em `escolha-perfil.spec.ts`.
 
 Metas medidas (toques por tarefa, botão principal sem rolar, tamanhos, contraste) e o roteiro
 para testar com pessoas de verdade: [teste-de-usabilidade.md](teste-de-usabilidade.md).

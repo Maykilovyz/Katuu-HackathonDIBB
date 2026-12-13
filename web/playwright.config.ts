@@ -21,6 +21,8 @@ export default defineConfig({
   globalTeardown: "./tests/usabilidade/limpar.ts",
   use: {
     baseURL: "http://localhost:3000",
+    // Pula a tela "Como você quer usar a Katuu?" (testada à parte em escolha-perfil.spec.ts)
+    storageState: "./tests/usabilidade/estado-inicial.json",
     channel: "chrome",
     locale: "pt-BR",
     timezoneId: "America/Belem",

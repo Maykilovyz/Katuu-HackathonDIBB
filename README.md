@@ -145,7 +145,7 @@ Boa parte de quem vende e de quem compra na feira usa pouco o celular. Por isso:
 - **Nada some sem perguntar:** cancelar um pedido ou parar de vender pede confirmação.
 - **Internet fraca não trava a tela:** o app avisa o que aconteceu e o que fazer.
 
-Isso é medido, não só prometido: **288 verificações automáticas** em dois tamanhos de celular contam os toques de cada tarefa, conferem se o botão principal aparece sem rolar, o tamanho da letra e do toque e a acessibilidade. Também há um [roteiro para testar com pessoas de verdade](docs/teste-de-usabilidade.md).
+Isso é medido, não só prometido: **296 verificações automáticas** em dois tamanhos de celular contam os toques de cada tarefa, conferem se o botão principal aparece sem rolar, o tamanho da letra e do toque e a acessibilidade. Também há um [roteiro para testar com pessoas de verdade](docs/teste-de-usabilidade.md).
 
 ## Por que é diferente
 

@@ -36,7 +36,7 @@ Os telefones de teste são sempre `+55 91 9999` seguidos de 4 números. A limpez
 
 ### Quantos testes existem
 
-São **144 testes em cada celular**, ou seja, **288 no total**.
+São **148 testes em cada celular**, ou seja, **296 no total**.
 
 | Arquivo | O que testa | Testes por celular |
 |---|---|---|
