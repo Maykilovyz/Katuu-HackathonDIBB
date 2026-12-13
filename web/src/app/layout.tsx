@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import { Navegacao } from "@/components/Navegacao";
 import { AvisoOffline } from "@/components/AvisoOffline";
+import { SeloDemo } from "@/components/SeloDemo";
 import "./globals.css";
 
 // Archivo (guia Katuu): títulos em 800, texto em 400. Fonte variável: todos os pesos num arquivo.
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" className={`${archivo.variable} h-full antialiased`}>
       <body className="min-h-full font-sans">
         <AvisoOffline />
+        <SeloDemo />
         <div className="mx-auto min-h-dvh max-w-xl pb-28">{children}</div>
         <Navegacao />
       </body>
