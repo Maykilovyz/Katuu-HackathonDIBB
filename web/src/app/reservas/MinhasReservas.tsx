@@ -15,6 +15,7 @@ import { Icone } from "@/components/Icone";
 import { SELECT_RESERVA_AGENDADA } from "@/components/agendados";
 import { caminhoLote } from "@/lib/lote";
 import { LerQrLote } from "@/components/LerQrLote";
+import { QrPedido } from "@/components/QrPedido";
 import type { ReservaAgendadaComDetalhes, ReservaComOferta } from "@/lib/tipos";
 
 export function MinhasReservas() {
@@ -119,15 +120,18 @@ export function MinhasReservas() {
                       </p>
                     )}
                   </Link>
-                  {/* Detalhes do peixe + QR do lote (a mesma página que abre ao ler o QR) */}
+                  {/* QR do pedido (status do peixe) e detalhes, a um toque */}
                   {r.status !== "cancelada" && (
-                    <Link
-                      href={caminhoLote(r.id)}
-                      className="mt-1.5 flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-borda bg-superficie px-4 text-base font-bold text-marinho hover:bg-azul-claro/40"
-                    >
-                      <Icone nome="peixe" tamanho={20} />
-                      Ver detalhes do peixe
-                    </Link>
+                    <div className="mt-1.5 flex gap-2">
+                      <QrPedido id={r.id} nome={ag.especies.nome} />
+                      <Link
+                        href={caminhoLote(r.id)}
+                        className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-borda bg-superficie px-4 text-base font-bold text-marinho hover:bg-azul-claro/40"
+                      >
+                        <Icone nome="peixe" tamanho={20} />
+                        Detalhes
+                      </Link>
+                    </div>
                   )}
                 </li>
               );

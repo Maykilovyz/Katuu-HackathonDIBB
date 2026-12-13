@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Topo, Chip } from "@/components/Topo";
+import { Topo } from "@/components/Topo";
 import { Icone } from "@/components/Icone";
 import { VitrineAgendados } from "@/components/VitrineAgendados";
 import { FeedOfertas } from "./FeedOfertas";
@@ -13,11 +13,12 @@ export default function Inicio() {
       <main className="conteudo-inicio px-4">
         <Topo
           direita={
-            <Link href="/reconhecer" className="inline-flex min-h-11 items-center">
-              <Chip>
-                <Icone nome="camera" tamanho={16} />
-                Reconhecer peixe
-              </Chip>
+            <Link
+              href="/reconhecer"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-marinho px-4 text-base font-bold text-branco shadow-cartao ring-2 ring-folha hover:bg-tinta"
+            >
+              <Icone nome="camera" tamanho={20} />
+              Reconhecer peixe
             </Link>
           }
         />

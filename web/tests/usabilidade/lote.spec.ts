@@ -26,7 +26,7 @@ test.describe("Tarefa 6 · Ver os detalhes do peixe (QR do lote)", () => {
 
     await abrir(page, "/reservas");
     const j = new Jornada(page);
-    await j.toque(tela(page).getByRole("link", { name: "Ver detalhes do peixe" }).first());
+    await j.toque(tela(page).getByRole("link", { name: "Detalhes", exact: true }).first());
     await page.waitForURL(new RegExp(`/reservas/lote/${id}$`));
     expect(j.toques).toBe(1);
 
@@ -41,6 +41,19 @@ test.describe("Tarefa 6 · Ver os detalhes do peixe (QR do lote)", () => {
     // Quem lê o QR não vê dados pessoais
     await expect(main).not.toContainText("Ana Detalhe");
     await expect(navegacao(page).getByRole("link", { name: "Meus pedidos" })).toHaveAttribute("aria-current", "page");
+  });
+
+  test("em Meus pedidos, 1 toque em Mostrar QR abre o QR do pedido na hora", async ({ page }) => {
+    await reservarAgendado(page);
+    await abrir(page, "/reservas");
+    const j = new Jornada(page);
+    await j.toque(tela(page).getByRole("button", { name: "Mostrar QR" }).first());
+    const dialogo = page.getByRole("dialog");
+    await expect(dialogo.getByRole("img", { name: /QR do pedido/ })).toBeVisible();
+    expect(j.toques).toBe(1);
+    await expect(dialogo.getByRole("link", { name: "Ver status e detalhes" })).toBeVisible();
+    await dialogo.getByRole("button", { name: "Fechar" }).click();
+    await expect(dialogo).toBeHidden();
   });
 
   test("depois de pago, o QR do pedido aponta para os detalhes e mostra o peso conferido", async ({ page }) => {
