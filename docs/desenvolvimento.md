@@ -200,4 +200,4 @@ Segue o guia de marca Katuu (apresentação da logo), aplicado em `web/src/app/g
 - **Logo:** degradê sobre fundo claro, negativa branca sobre o azul Katuu. Tamanho mínimo
   na tela: 120 px. Não distorcer, não trocar as cores do degradê, não aplicar sobre foto movimentada.
 - **Ícone do app:** o "k" com o peixe (`web/src/app/icon.png`, `apple-icon.png` e `public/icone-*.png`).
-- Os nomes técnicos de infraestrutura continuam `cirfra` (repositório, projeto Vercel e projeto Supabase).
+- O repositório no GitHub agora se chama `Katuu` (https://github.com/Maykilovyz/Katuu; o endereço antigo `Maykilovyz/cirfra` redireciona). O projeto da Vercel e o do Supabase continuam com o nome técnico `cirfra`, e o site continua em cirfra.vercel.app.
