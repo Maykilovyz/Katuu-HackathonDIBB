@@ -43,7 +43,7 @@ npm run dev               # http://localhost:3000
 - A vitrine da demo se renova sozinha: um job `pg_cron` (`renovar-vitrine-demo`, a cada 30 min)
   estica o prazo e repõe o estoque **só** das ofertas dos produtores de demonstração.
 - O mesmo job também renova a **agenda de demonstração**: `renovar_vitrine_demo()` chama `renovar_agendamentos_demo()`. Quando o agendamento demo aberto mais próximo fica para antes de amanhã (hora de Belém), todos os agendamentos demo abertos andam o mesmo número de dias: o mais próximo vira amanhã e o espaçamento se mantém. Só mexe nos agendamentos dos produtores de demonstração (ids `11111111-…`). **Não devolve quilos reservados nem mexe em reservas:** no site publicado, cada ensaio da demo gasta quilos. Reserva de ensaio que não foi paga pode ser cancelada em Meus pedidos, e os quilos voltam.
-- **Nuvem (13/12/2026):** as migrações `peixe_agendado`, `renovar_agendamentos_demo` e `foto_especies` já foram aplicadas no projeto Supabase `cirfra`. Os dados de demonstração da nuvem foram trocados por **UPDATE/INSERT**, sem apagar nada (o conector bloqueia comandos que apagam): os 5 vendedores `11111111-…` viraram pescadores, as 8 ofertas antigas viraram peixe inteiro com foto, e entraram as 3 espécies, a Rota Centro e os 7 agendamentos. Por isso a nuvem tem 8 ofertas no Fecha o Dia, e o `seed.sql` local tem 5. Para refazer do zero numa nuvem nova, use o `seed.sql` (ele não roda sozinho com `db push`).
+- **Nuvem (13/12/2026):** as migrações `peixe_agendado`, `renovar_agendamentos_demo`, `foto_especies` e `area_pescador` já foram aplicadas no projeto Supabase `cirfra`. Os dados de demonstração da nuvem foram trocados por **UPDATE/INSERT**, sem apagar nada (o conector bloqueia comandos que apagam): os 5 vendedores `11111111-…` viraram pescadores, as 8 ofertas antigas viraram peixe inteiro com foto, e entraram as 3 espécies, a Rota Centro e os 7 agendamentos. Por isso a nuvem tem 8 ofertas no Fecha o Dia, e o `seed.sql` local tem 5. Para refazer do zero numa nuvem nova, use o `seed.sql` (ele não roda sozinho com `db push`).
 - O `db push` aplica só as migrações, não o `seed.sql`. Para a demo funcionar na nuvem, o banco publicado precisa também dos dados de demonstração do peixe agendado (espécies, Rota Centro e agendamentos) e dos produtores de demonstração atualizados (só pescadores e ribeirinhos). Se o banco da nuvem ainda tiver as ofertas do seed antigo (açaí, camarão, verduras, farinha), elas continuam sendo renovadas pelo job até serem apagadas. Rodar o `seed.sql` inteiro na nuvem falha, porque os produtores de id `11111111-…` já existem: é preciso um SQL próprio para isso.
 - Precisa estar ligado no painel: Authentication → Sign In / Providers →
   **Allow anonymous sign-ins** (sem isso, comprar e cadastrar produtor falham).
@@ -59,6 +59,7 @@ supabase/
   migrations/…_peixe_agendado.sql            espécies, rotas, agendamentos e reservas agendadas
   migrations/…_renovar_agendamentos_demo.sql agenda de demonstração sempre no futuro
   migrations/…_foto_especies.sql      foto de catálogo da espécie (ilustrativa; arquivos em web/public/peixes)
+  migrations/…_area_pescador.sql      app do pescador: painel, confirmar pedido, avisar que não sai, adiantamento simulado
   seed.sql                                   só peixe: 5 pescadores e ribeirinhos, 3 espécies, 1 rota,
                                              7 agendamentos e 5 ofertas do Fecha o Dia
 docs/
@@ -80,6 +81,12 @@ web/src/
     produtor/                       cadastro + painel do Fecha o Dia (pedidos ao vivo)
     produtor/nova-oferta/           "Que peixe sobrou hoje?": só peixe inteiro
     produtor/[id]/                  perfil público, o que está à venda, avaliações
+    pescador/                       app do pescador (demonstração): escolha do pescador + Início
+      layout.tsx, componentes.tsx   barra de baixo própria (Início, Pedidos, Conta, Viagem) e peças comuns
+      dados.ts, usePescadorDemo.ts  chamadas às funções demo_* e pescador escolhido (guardado no aparelho)
+      pedidos/, pedidos/[id]/       lista e detalhe: checagens, comprador, Adiantar, Confirmar, Avisar que não vai sair
+      conta/                        saldo disponível / a receber, entradas de 30 dias, atalhos (vários "Em breve")
+      viagem/, regras/              tempo até a coleta, etapas da viagem, nota da última entrega; defeso e Adepará
     api/whatsapp/route.ts           bot do Fecha o Dia: "pescada 10 kg 18 2h"
   components/
     VitrineAgendados.tsx            início: botões por espécie e "Para amanhã"
@@ -123,6 +130,20 @@ Funções (todas `security definer`, chamadas pelo app com usuário anônimo log
 - A mesma conta de dinheiro está em `web/src/lib/agendamento.ts` (`valoresEstimados`, `divisaoPix`), com o arredondamento do Postgres.
 
 Migração `20261214010000_renovar_agendamentos_demo.sql`: cria `renovar_agendamentos_demo()` e faz o `renovar_vitrine_demo()` chamá-la, no mesmo job `renovar-vitrine-demo` (ver "Publicação").
+
+### App do pescador (demonstração)
+
+Migração `20261214030000_area_pescador.sql`, telas em `web/src/app/pescador/` (baseadas no PDF "Katuu – telas do app do pescador"). Os pescadores de demonstração não têm login: a pessoa escolhe um deles em `/pescador` e a escolha fica no aparelho (`localStorage`).
+
+- Colunas novas (opcionais) em `reservas_agendadas`: `confirmada_pescador_em`, `adiantamento_valor` (máx. R$ 100) e `adiantamento_em`.
+- Funções `security definer`, liberadas para `anon` e `authenticated`, que **recusam qualquer produtor fora dos ids de demonstração** `11111111-…`:
+  - `demo_painel_pescador(produtor)`: devolve um JSON com nome, pedidos de amanhã, reservas dos agendamentos dele, saldo disponível (pagas/retiradas) e a receber (reservadas/conferidas), as entradas por dia dos últimos 30 dias e o próximo agendamento. Os valores são os do pescador, **sem** os 10% da Katuu. Como o painel é público, só o comprador de demonstração (`55555555-…`) aparece pelo nome; os visitantes reais do site aparecem como "Comprador do site".
+  - `demo_confirmar_pedido(produtor, reserva)`: marca que o pescador confirmou o lote.
+  - `demo_avisar_lote_nao_sai(produtor, reserva)`: cancela a reserva e devolve os quilos ao agendamento (como `cancelar_reserva_agendada`).
+  - `demo_adiantar(produtor, reserva, valor)`: adiantamento **simulado** para gelo e combustível, até R$ 100, uma vez por pedido. Nenhum dinheiro se move.
+- Dados de demonstração (no `seed.sql` e já inseridos na nuvem): o comprador fictício "Restaurante Exemplo" (`auth.users` `55555555-…0001`, e-mail no domínio reservado `.invalid`), 3 viagens fechadas do Seu Raimundo com entregas pagas (R$ 156 + R$ 128 + R$ 128 = R$ 412 disponível) e a reserva `66666666-…0001`: 20 kg de pescada para amanhã, R$ 260 a receber. A reserva de amanhã anda junto com a renovação da agenda demo; as viagens fechadas não andam, então o gráfico de 30 dias vai esvaziando com o tempo.
+- Textos que mudaram em relação ao PDF, para seguir as regras do pitch: "Restaurante já pagou a reserva" virou "Comprador confirmou a reserva · Ele paga depois da conferência do lote"; "[associação]" virou o selo "Dados de demonstração"; o parceiro do adiantamento ficou "a definir"; o Crédito Pronaf é só informativo ("Em breve").
+- O que é simulado e só fica no aparelho: etapa da viagem (Saída → Pesca → Desembarque → Pix) e a nota da última entrega.
 
 ### Fecha o Dia (complemento)
 
