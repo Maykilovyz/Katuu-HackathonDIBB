@@ -35,6 +35,7 @@ export const CAMINHOS = {
   documento: "M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v5h5 M9 13h6 M9 17h4",
   adiantar: "M12 4v10 M8 10l4 4 4-4 M4 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 4 0",
   lupa: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M16.5 16.5L20 20",
+  qr: "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h2v2h-2z M18 14h2 M14 18h2 M18 18h2v2 M7 7h0.01 M17 7h0.01 M7 17h0.01",
 } as const;
 
 export type NomeIcone = keyof typeof CAMINHOS;

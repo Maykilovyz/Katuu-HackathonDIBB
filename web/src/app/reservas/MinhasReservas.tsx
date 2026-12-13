@@ -14,6 +14,7 @@ import { Topo } from "@/components/Topo";
 import { Icone } from "@/components/Icone";
 import { SELECT_RESERVA_AGENDADA } from "@/components/agendados";
 import { caminhoLote } from "@/lib/lote";
+import { LerQrLote } from "@/components/LerQrLote";
 import type { ReservaAgendadaComDetalhes, ReservaComOferta } from "@/lib/tipos";
 
 export function MinhasReservas() {
@@ -61,7 +62,9 @@ export function MinhasReservas() {
   return (
     <>
       <Topo />
-      <h1 className="mt-1 text-[2rem] font-extrabold leading-tight">Meus pedidos</h1>
+      {/* Canto de cima, à esquerda: ler o QR do lote e ver o status do peixe */}
+      <LerQrLote />
+      <h1 className="mt-3 text-[2rem] font-extrabold leading-tight">Meus pedidos</h1>
 
       {falha && (
         <div role="alert" className="mt-4 rounded-2xl bg-miriti-claro p-4 text-base text-miriti-escuro">

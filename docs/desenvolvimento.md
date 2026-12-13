@@ -140,6 +140,7 @@ Migração `20261214040000_lote_publico.sql`, tela `web/src/app/reservas/lote/[i
 
 - `lote_publico(reserva)`: `security definer`, liberada para `anon`, devolve status, forma de entrega, quilos reservados e conferidos, datas de conferência e pagamento, dia/janela da coleta, origem, ponto, espécie (nome, foto, peso de cada peixe, defeso), pescador (nome e comunidade) e rota. **Não devolve** nome, telefone, endereço, código de retirada nem valores de quem comprou. O id da reserva é um uuid aleatório: só quem tem o QR chega nele.
 - Em Meus pedidos, cada pedido agendado (não cancelado) tem "Ver detalhes do peixe". O QR do pedido pago (`/pedido/[id]`) e o QR da página do lote contêm o endereço `/reservas/lote/<id>`: qualquer câmera de celular abre a ficha. O código de 4 números continua só na tela de quem comprou.
+- Em Meus pedidos, no topo à esquerda, o botão **"Ler QR do peixe"** (`components/LerQrLote.tsx`) abre a câmera traseira (`getUserMedia`) e lê o QR com a biblioteca `jsqr` (funciona também no iPhone). Lendo um QR de lote (`…/reservas/lote/<id>` ou o antigo `KATUU-<código>-<id>`), abre os detalhes e o status do peixe. QR de outra coisa mostra um aviso. Sem câmera ou sem permissão, dá para "Escolher foto do QR". A câmera só funciona em HTTPS (site publicado) ou em localhost.
 - A página recarrega o andamento a cada 20 s (quem lê o QR não tem login, então não usa Realtime).
 
 ### App do pescador (demonstração)
@@ -168,7 +169,7 @@ Migração `20261214030000_area_pescador.sql`, telas em `web/src/app/pescador/` 
 
 ```bash
 cd web
-npm run test:usabilidade            # 304 verificações em 2 celulares simulados
+npm run test:usabilidade            # 310 verificações em 2 celulares simulados
 npm run test:usabilidade:relatorio
 ```
 
