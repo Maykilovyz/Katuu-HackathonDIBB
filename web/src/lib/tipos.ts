@@ -72,3 +72,97 @@ export interface Reserva {
 export interface ReservaComOferta extends Reserva {
   ofertas: Oferta & { produtores: Pick<Produtor, "id" | "nome" | "telefone" | "comunidade"> };
 }
+
+// ---------------------------------------------------------------------
+// Peixe agendado (migração 20261214000000_peixe_agendado.sql)
+// ---------------------------------------------------------------------
+
+export type StatusAgendamento = "aberto" | "fechado" | "cancelado";
+export type StatusReservaAgendada = "reservada" | "conferida" | "paga" | "retirada" | "cancelada";
+
+export interface Especie {
+  id: string;
+  nome: string;
+  /** Peso típico de UM peixe inteiro (estimado). */
+  peso_min_kg: number | null;
+  peso_max_kg: number | null;
+  em_defeso: boolean;
+  observacao: string | null;
+  ordem: number;
+  /** Foto de catálogo (ilustrativa), ex.: "/peixes/tambaqui.jpg". */
+  foto_url: string | null;
+}
+
+export interface Rota {
+  id: string;
+  nome: string;
+  bairros: string[];
+  /** Texto pronto para mostrar, ex: "8h às 11h". */
+  janela_entrega: string;
+  taxa_entrega: number;
+  ativa: boolean;
+}
+
+export interface Agendamento {
+  id: string;
+  produtor_id: string;
+  especie_id: string;
+  /** "AAAA-MM-DD" (dia em Belém). */
+  dia_coleta: string;
+  /** "HH:MM:SS" */
+  coleta_inicio: string;
+  coleta_fim: string;
+  quantidade_prevista_kg: number;
+  quantidade_reservada_kg: number;
+  /** Preço combinado com o pescador (o que ele recebe por kg). */
+  preco_kg: number;
+  origem: string | null;
+  ponto_retirada: string;
+  aceita_entrega: boolean;
+  rota_id: string | null;
+  status: StatusAgendamento;
+  criado_em: string;
+}
+
+/** select('*, especies(*), produtores(id,nome,comunidade,telefone), rotas(*)') */
+export interface AgendamentoComDetalhes extends Agendamento {
+  especies: Especie;
+  produtores: Pick<Produtor, "id" | "nome" | "comunidade" | "telefone">;
+  rotas: Rota | null;
+}
+
+export interface ReservaAgendada {
+  id: string;
+  agendamento_id: string;
+  cliente_id: string;
+  cliente_nome: string;
+  cliente_telefone: string;
+  /** Peso estimado reservado. */
+  quantidade_kg: number;
+  /** Preço/kg travado na reserva. */
+  preco_kg: number;
+  /** Comissão Katuu paga por quem compra (0.1 = 10%). */
+  taxa_pct: number;
+  entrega: FormaEntrega;
+  endereco_entrega: string | null;
+  rota_id: string | null;
+  taxa_entrega: number;
+  total_estimado: number;
+  /** Preenchidos na conferência do lote (null até lá). */
+  peso_real_kg: number | null;
+  valor_produto: number | null;
+  valor_taxa: number | null;
+  total: number | null;
+  status: StatusReservaAgendada;
+  codigo_retirada: string;
+  criada_em: string;
+  conferida_em: string | null;
+  paga_em: string | null;
+}
+
+/**
+ * select('*, agendamentos(*, especies(*), produtores(id,nome,comunidade,telefone), rotas(*))')
+ */
+export interface ReservaAgendadaComDetalhes extends ReservaAgendada {
+  agendamentos: AgendamentoComDetalhes;
+}

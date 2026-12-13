@@ -6,16 +6,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase, mensagemErro, comTempoLimite } from "@/lib/supabase";
 import { enviarFoto } from "@/lib/imagem";
-import { CATEGORIAS } from "@/lib/categorias";
 import { formatarReais, porUnidade } from "@/lib/preco";
-import { adivinharCategoria } from "@/lib/whatsapp";
 import { useMeuProdutor } from "@/hooks/useMeuProdutor";
 import { useAgora } from "@/hooks/useAgora";
 import { lerLocal, gravarLocal } from "@/lib/local";
 import { Icone } from "@/components/Icone";
-import type { Categoria } from "@/lib/tipos";
 
-const UNIDADES = ["kg", "litro", "unidade", "maço", "cambada", "saca"];
+/** A Katuu vende só peixe inteiro, in natura, no gelo (sem filé, posta, camarão ou açaí). */
+const CATEGORIA = "peixe";
+const UNIDADES = ["kg", "cambada", "unidade"];
 /** Horários "redondos" que a pessoa usa no dia a dia. */
 const HORARIOS = [9, 12, 15, 18, 21];
 const HORA_MS = 3600_000;
@@ -49,7 +48,6 @@ export function NovaOferta() {
   const [preco, setPreco] = useState("");
   const [prazoEscolhido, setPrazo] = useState<number | null>(null);
   // "Mais detalhes": opcional, preenchido com o que foi usado da última vez
-  const [categoriaEscolhida, setCategoria] = useState<Categoria | null>(null);
   const [precoMinimoEditado, setPrecoMinimo] = useState<string | null>(null);
   const [origem, setOrigem] = useState(() => lerLocal("ultima_origem"));
   const [pontoRetirada, setPontoRetirada] = useState(() => lerLocal("ultimo_ponto"));
@@ -57,7 +55,6 @@ export function NovaOferta() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
-  const categoria = categoriaEscolhida ?? adivinharCategoria(produto);
   const valor = Number(preco.replace(",", "."));
   const precoMinimo = precoMinimoEditado ?? (valor ? (valor * 0.6).toFixed(2) : "");
   const opcoes = agora ? opcoesPrazo(agora) : [];
@@ -88,7 +85,7 @@ export function NovaOferta() {
         .insert({
           produtor_id: produtor.id,
           produto: produto.trim(),
-          categoria,
+          categoria: CATEGORIA,
           foto_url,
           unidade,
           quantidade: qtd,
@@ -112,7 +109,7 @@ export function NovaOferta() {
     }
   }
 
-  if (erroPerfil) return <p role="alert" className="rounded-2xl bg-terracota-claro p-4 text-base text-terracota-escuro">Não conseguimos carregar agora. Tente de novo.</p>;
+  if (erroPerfil) return <p role="alert" className="rounded-2xl bg-miriti-claro p-4 text-base text-miriti-escuro">Não conseguimos carregar agora. Tente de novo.</p>;
   if (produtor === undefined) return <div className="cartao h-96 animate-pulse" />;
   if (produtor === null) {
     return (
@@ -129,16 +126,16 @@ export function NovaOferta() {
         <Link href="/produtor" aria-label="Voltar" className="grid size-12 place-items-center rounded-full bg-superficie shadow-cartao">
           <Icone nome="voltar" tamanho={22} />
         </Link>
-        <h1 className="text-[1.7rem] font-extrabold">O que sobrou hoje?</h1>
+        <h1 className="text-[1.7rem] font-extrabold leading-tight">Que peixe sobrou hoje?</h1>
       </header>
 
       <label className="cartao relative grid h-44 cursor-pointer place-items-center overflow-hidden text-center">
         {previa ? (
-          <img src={previa} alt="Foto do produto" className="absolute inset-0 size-full object-cover" />
+          <img src={previa} alt="Foto do peixe" className="absolute inset-0 size-full object-cover" />
         ) : (
-          <span className="flex flex-col items-center gap-2 text-lg font-bold text-mata">
-            <span className="grid size-16 place-items-center rounded-full bg-mata text-creme"><Icone nome="camera" tamanho={30} /></span>
-            Tirar foto
+          <span className="flex flex-col items-center gap-2 text-lg font-bold text-marinho">
+            <span className="grid size-16 place-items-center rounded-full bg-marinho text-branco"><Icone nome="camera" tamanho={30} /></span>
+            Tirar foto do peixe
           </span>
         )}
         <input type="file" accept="image/*" capture="environment" onChange={escolherFoto} className="sr-only" />
@@ -147,7 +144,8 @@ export function NovaOferta() {
       <section className="cartao flex flex-col gap-5 p-5">
         <div>
           <label htmlFor="produto" className="text-lg font-bold">O que é?</label>
-          <input id="produto" required placeholder="Ex: tambaqui, tomate, açaí" value={produto} onChange={(e) => setProduto(e.target.value)} className="campo mt-2 h-14 text-lg" />
+          <p id="dica-produto" className="text-base text-suave">Só peixe inteiro, fresco e no gelo.</p>
+          <input id="produto" required aria-describedby="dica-produto" placeholder="Ex: tambaqui, pescada" value={produto} onChange={(e) => setProduto(e.target.value)} className="campo mt-2 h-14 text-lg" />
         </div>
 
         <div>
@@ -169,7 +167,7 @@ export function NovaOferta() {
           </div>
           {valor > 0 && (
             <p className="mt-2 text-base text-suave">
-              Para não sobrar, o preço vai baixando até <strong className="text-acai">{formatarReais(Number(precoMinimo))}</strong> no fim.
+              Para não sobrar, o preço vai baixando até <strong className="text-tinta">{formatarReais(Number(precoMinimo))}</strong> no fim.
             </p>
           )}
         </div>
@@ -178,7 +176,7 @@ export function NovaOferta() {
           <legend className="text-lg font-bold">Até que horas vai vender?</legend>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {opcoes.map((o) => (
-              <label key={o.valor} className={`flex h-14 cursor-pointer items-center justify-center rounded-2xl text-lg font-bold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-rio ${prazo === o.valor ? "bg-mata text-creme" : "bg-fundo text-acai"}`}>
+              <label key={o.valor} className={`flex h-14 cursor-pointer items-center justify-center rounded-2xl text-lg font-bold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-azul ${prazo === o.valor ? "bg-marinho text-branco" : "bg-fundo text-tinta"}`}>
                 <input type="radio" name="prazo" checked={prazo === o.valor} onChange={() => setPrazo(o.valor)} className="sr-only" />
                 {o.rotulo}
               </label>
@@ -187,12 +185,13 @@ export function NovaOferta() {
         </fieldset>
       </section>
 
-      <details className="cartao group p-5">
-        <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-bold text-mata">
+      {/* O cartão inteiro é o alvo de toque (antes só a linha do texto, 28 px) */}
+      <details className="cartao group">
+        <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between rounded-3xl px-5 text-lg font-bold text-marinho">
           Mais detalhes (opcional)
           <Icone nome="seta" tamanho={20} className="transition-transform group-open:rotate-90" />
         </summary>
-        <div className="mt-4 flex flex-col gap-4">
+        <div className="flex flex-col gap-4 px-5 pb-5 pt-1">
           <div>
             <label htmlFor="ponto" className="text-base font-bold">Onde buscar</label>
             <input id="ponto" placeholder="Ex: Ver-o-Peso, banca 12" value={pontoRetirada} onChange={(e) => setPontoRetirada(e.target.value)} className="campo mt-2 h-12" />
@@ -202,15 +201,9 @@ export function NovaOferta() {
             <input id="origem" placeholder="Ex: rio Guamá, Ilha do Combu" value={origem} onChange={(e) => setOrigem(e.target.value)} className="campo mt-2 h-12" />
           </div>
           <label className="flex cursor-pointer items-center gap-3 rounded-2xl bg-fundo p-4">
-            <input type="checkbox" checked={aceitaEntrega} onChange={(e) => setAceitaEntrega(e.target.checked)} className="size-6 accent-[#173F2C]" />
+            <input type="checkbox" checked={aceitaEntrega} onChange={(e) => setAceitaEntrega(e.target.checked)} className="size-6 accent-azul" />
             <span className="text-base">Também faço entrega</span>
           </label>
-          <div>
-            <label htmlFor="cat" className="text-base font-bold">Tipo de produto</label>
-            <select id="cat" value={categoria} onChange={(e) => setCategoria(e.target.value as Categoria)} className="campo mt-2 h-12">
-              {CATEGORIAS.map((c) => <option key={c.valor} value={c.valor}>{c.rotulo}</option>)}
-            </select>
-          </div>
           <div>
             <label htmlFor="pm" className="text-base font-bold">Preço mais baixo (no fim do prazo)</label>
             <input id="pm" inputMode="decimal" value={precoMinimo} onChange={(e) => setPrecoMinimo(e.target.value.replace(",", "."))} className="campo mt-2 h-12" />
@@ -218,7 +211,7 @@ export function NovaOferta() {
         </div>
       </details>
 
-      {erro && <p role="alert" className="rounded-2xl bg-terracota-claro p-4 text-base text-terracota-escuro">{erro}</p>}
+      {erro && <p role="alert" className="rounded-2xl bg-miriti-claro p-4 text-base text-miriti-escuro">{erro}</p>}
 
       <button type="submit" disabled={enviando} className="botao-primario mb-2 min-h-16 text-lg">
         {enviando ? "Aguarde…" : "Colocar à venda"}

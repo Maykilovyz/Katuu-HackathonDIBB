@@ -25,6 +25,9 @@ export const CAMINHOS = {
   zap: "M4 20l1.2-4A8 8 0 1 1 8 18.8L4 20z M9 9.5c.3 2.5 2.5 4.7 5 5l1.2-1.3 2 1-.6 1.6c-3.8.3-8.2-4-7.9-7.9l1.6-.6 1 2L9 9.5z",
   estrela: "M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9L12 3.5z",
   pix: "M12 3l4 4-4 4-4-4 4-4z M12 13l4 4-4 4-4-4 4-4z M3 12l4-4 4 4-4 4-4-4z M13 12l4-4 4 4-4 4-4-4z",
+  barco: "M3 14h18l-3 5H6l-3-5z M12 3v11 M12 4l6 7h-6",
+  casa: "M4 11l8-7 8 7 M6 9.5V20h12V9.5 M10 20v-5h4v5",
+  lista: "M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01",
 } as const;
 
 export type NomeIcone = keyof typeof CAMINHOS;

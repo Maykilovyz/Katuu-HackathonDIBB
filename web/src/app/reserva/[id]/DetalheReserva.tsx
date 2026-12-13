@@ -54,7 +54,7 @@ export function DetalheReserva() {
   const pix = useMemo(() => {
     if (!reserva) return null;
     return gerarPixCopiaECola({
-      chave: "pix-demo@cirfra.app",
+      chave: "pix-demo@katuu.app",
       nome: reserva.ofertas.produtores.nome,
       cidade: "Belem",
       valor: Number(reserva.total),
@@ -63,7 +63,7 @@ export function DetalheReserva() {
   }, [reserva]);
 
   useEffect(() => {
-    if (pix) QRCode.toDataURL(pix, { margin: 1, width: 240, color: { dark: "#3B2436" } }).then(setQr);
+    if (pix) QRCode.toDataURL(pix, { margin: 1, width: 240, color: { dark: "#06304f" } }).then(setQr);
   }, [pix]);
 
   async function acao(fn: "confirmar_pagamento" | "cancelar_reserva") {
@@ -95,7 +95,7 @@ export function DetalheReserva() {
   const aberto = reserva.status === "pendente" || reserva.status === "paga";
   const pago = reserva.status !== "pendente";
   const whatsapp = o.produtores.telefone
-    ? `https://wa.me/${o.produtores.telefone.replace(/\D/g, "")}?text=${encodeURIComponent(`Olá! Fiz o pedido ${reserva.codigo_retirada} de ${o.produto} pela CirFra.`)}`
+    ? `https://wa.me/${o.produtores.telefone.replace(/\D/g, "")}?text=${encodeURIComponent(`Olá! Fiz o pedido ${reserva.codigo_retirada} de ${o.produto} pela Katuu.`)}`
     : null;
 
   return (
@@ -110,7 +110,7 @@ export function DetalheReserva() {
           <h1 className="truncate text-xl font-extrabold">{o.produto}</h1>
           <p className="text-base text-suave">
             {formatarQtd(reserva.quantidade)} {unidadeQtd(o.unidade, reserva.quantidade)} ·{" "}
-            <strong className="font-titulo text-lg font-extrabold text-acai">{formatarReais(reserva.total)}</strong>
+            <strong className="font-titulo text-lg font-extrabold text-tinta">{formatarReais(reserva.total)}</strong>
           </p>
           <div className="mt-1"><StatusReserva status={reserva.status} /></div>
         </div>
@@ -144,7 +144,7 @@ export function DetalheReserva() {
                   </button>
                 </div>
                 <details className="group mt-3">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1 text-base font-semibold text-rio">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1 text-base font-semibold text-azul">
                     Pagar com outro celular (QR Code)
                     <Icone nome="seta" tamanho={18} className="transition-transform group-open:rotate-90" />
                   </summary>
@@ -161,10 +161,10 @@ export function DetalheReserva() {
               <p className="mt-2 text-base text-suave">Depois de pagar, seu código aparece aqui.</p>
             ) : (
               <>
-                <div className="relative mt-3 overflow-hidden rounded-2xl bg-mata p-5 text-center text-creme">
-                  <div aria-hidden className="padrao-rio absolute inset-0" />
+                <div className="relative mt-3 overflow-hidden rounded-2xl bg-marinho p-5 text-center text-branco">
+                  <div aria-hidden className="faixa-katuu absolute inset-0" />
                   <p className="relative text-base font-semibold">Seu código</p>
-                  <p data-testid="codigo-retirada" className="relative font-titulo text-[3rem] font-extrabold leading-tight tracking-[0.3em] text-acafrao">
+                  <p data-testid="codigo-retirada" className="relative font-titulo text-[3rem] font-extrabold leading-tight tracking-[0.3em] text-folha">
                     {reserva.codigo_retirada}
                   </p>
                   <p className="relative text-base">Mostre para {primeiroNome(o.produtores.nome)} na hora de pegar.</p>
@@ -174,7 +174,7 @@ export function DetalheReserva() {
                   {reserva.entrega === "entrega" ? reserva.endereco_entrega : o.ponto_retirada ?? "combinar com quem vende"}
                 </p>
                 {reserva.entrega !== "entrega" && (o.categoria === "peixe" || o.categoria === "camarao") && (
-                  <p className="mt-3 rounded-2xl bg-terracota-claro p-4 text-base font-semibold text-terracota-escuro">
+                  <p className="mt-3 rounded-2xl bg-miriti-claro p-4 text-base font-semibold text-miriti-escuro">
                     Leve caixa de isopor com gelo.
                   </p>
                 )}
@@ -190,9 +190,9 @@ export function DetalheReserva() {
       )}
 
       {reserva.status === "retirada" && (
-        <section className="mt-3 flex items-center gap-3 rounded-3xl border-2 border-rio bg-superficie p-5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-rio text-creme"><Icone nome="check" tamanho={24} /></span>
-          <p className="text-lg font-bold text-rio">Entregue. Bom proveito!</p>
+        <section className="mt-3 flex items-center gap-3 rounded-3xl border-2 border-azul bg-superficie p-5">
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-azul text-branco"><Icone nome="check" tamanho={24} /></span>
+          <p className="text-lg font-bold text-azul">Entregue. Bom proveito!</p>
         </section>
       )}
 
@@ -201,7 +201,7 @@ export function DetalheReserva() {
       )}
       {jaAvaliou && <p className="mt-5 text-center text-base text-suave">Obrigado pela avaliação!</p>}
 
-      {erro && <p role="alert" className="mt-4 rounded-2xl bg-terracota-claro p-4 text-base text-terracota-escuro">{erro}</p>}
+      {erro && <p role="alert" className="mt-4 rounded-2xl bg-miriti-claro p-4 text-base text-miriti-escuro">{erro}</p>}
 
       {aberto && (
         <>
@@ -245,12 +245,12 @@ function Passo({
       <div className="flex items-center gap-3">
         <span
           className={`grid size-9 shrink-0 place-items-center rounded-full font-titulo text-lg font-extrabold ${
-            feito ? "bg-rio text-creme" : bloqueado ? "bg-borda text-suave" : "bg-mata text-creme"
+            feito ? "bg-azul text-branco" : bloqueado ? "bg-borda text-suave" : "bg-marinho text-branco"
           }`}
         >
           {feito ? <Icone nome="check" tamanho={18} espessura={2.6} /> : numero}
         </span>
-        <h2 className={`text-xl font-extrabold ${feito ? "text-rio" : bloqueado ? "text-suave" : ""}`}>{titulo}</h2>
+        <h2 className={`text-xl font-extrabold ${feito ? "text-azul" : bloqueado ? "text-suave" : ""}`}>{titulo}</h2>
       </div>
       {children}
     </section>
@@ -275,11 +275,11 @@ function Avaliacao({ reservaId, produtorId, nome, onEnviada }: { reservaId: stri
       <div className="mt-3 flex justify-center gap-1" role="group" aria-label="Dê uma nota de 1 a 5">
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} type="button" onClick={() => enviar(n)} aria-label={`${n} estrela${n > 1 ? "s" : ""}`} className="p-1 text-[2.6rem] leading-none">
-            <span aria-hidden className={n <= nota ? "text-acafrao" : "text-borda"}>★</span>
+            <span aria-hidden className={n <= nota ? "text-miriti" : "text-borda"}>★</span>
           </button>
         ))}
       </div>
-      {erro && <p role="alert" className="mt-2 text-base text-terracota-forte">{erro}</p>}
+      {erro && <p role="alert" className="mt-2 text-base text-miriti-forte">{erro}</p>}
     </section>
   );
 }

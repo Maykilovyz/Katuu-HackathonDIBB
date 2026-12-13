@@ -61,7 +61,7 @@ export function PainelProdutor() {
 
   if (erro) {
     return (
-      <p role="alert" className="mt-4 rounded-2xl bg-terracota-claro p-4 text-base text-terracota-escuro">
+      <p role="alert" className="mt-4 rounded-2xl bg-miriti-claro p-4 text-base text-miriti-escuro">
         Não conseguimos carregar agora. Verifique a internet e tente de novo.
       </p>
     );
@@ -106,10 +106,10 @@ export function PainelProdutor() {
           </ul>
         )}
       </section>
-      <section className="relative overflow-hidden rounded-3xl bg-mata p-5 text-creme">
-        <div aria-hidden className="padrao-rio absolute inset-0" />
+      <section className="relative overflow-hidden rounded-3xl bg-marinho p-5 text-branco">
+        <div aria-hidden className="faixa-katuu absolute inset-0" />
         <p className="relative text-base font-semibold">Você vendeu hoje</p>
-        <p className="relative font-titulo text-[2.6rem] font-extrabold leading-tight tabular-nums text-acafrao">{formatarReais(vendidoHoje)}</p>
+        <p className="relative font-titulo text-[2.6rem] font-extrabold leading-tight tabular-nums text-folha">{formatarReais(vendidoHoje)}</p>
       </section>
 
       <Link href="/produtor/nova-oferta" className="botao-primario min-h-16 text-lg">
@@ -118,10 +118,10 @@ export function PainelProdutor() {
         </>
       ) : (
         <>
-      <section className="relative overflow-hidden rounded-3xl bg-mata p-5 text-creme">
-        <div aria-hidden className="padrao-rio absolute inset-0" />
+      <section className="relative overflow-hidden rounded-3xl bg-marinho p-5 text-branco">
+        <div aria-hidden className="faixa-katuu absolute inset-0" />
         <p className="relative text-base font-semibold">Você vendeu hoje</p>
-        <p className="relative font-titulo text-[2.6rem] font-extrabold leading-tight tabular-nums text-acafrao">{formatarReais(vendidoHoje)}</p>
+        <p className="relative font-titulo text-[2.6rem] font-extrabold leading-tight tabular-nums text-folha">{formatarReais(vendidoHoje)}</p>
       </section>
 
       <Link href="/produtor/nova-oferta" className="botao-primario min-h-16 text-lg">
@@ -162,7 +162,7 @@ export function PainelProdutor() {
                     <div className="mt-1"><Contador expiraEm={o.expira_em} agora={agora} /></div>
                   </div>
                 </div>
-                <button type="button" onClick={() => setEncerrando(o)} className="mt-3 min-h-12 w-full rounded-xl bg-fundo text-base font-semibold text-acai">
+                <button type="button" onClick={() => setEncerrando(o)} className="mt-3 min-h-12 w-full rounded-xl bg-fundo text-base font-semibold text-tinta">
                   Acabou, parar de vender
                 </button>
               </li>
@@ -183,9 +183,9 @@ export function PainelProdutor() {
       />
 
       {/* WhatsApp é o caminho mais familiar para quem produz */}
-      <section className="rounded-3xl border-2 border-dashed border-rio p-5">
-        <p className="flex items-center gap-2 text-lg font-bold text-rio"><Icone nome="zap" tamanho={22} /> Venda pelo WhatsApp</p>
-        <p className="mt-1 text-base">Mande uma mensagem assim para o número da CirFra:</p>
+      <section className="rounded-3xl border-2 border-dashed border-azul p-5">
+        <p className="flex items-center gap-2 text-lg font-bold text-azul"><Icone nome="zap" tamanho={22} /> Venda pelo WhatsApp</p>
+        <p className="mt-1 text-base">Mande uma mensagem assim para o número da Katuu:</p>
         <p className="mt-2 rounded-xl bg-superficie p-3 font-semibold">tambaqui 10kg 15 reais até 18h</p>
       </section>
     </div>
@@ -228,7 +228,7 @@ function PedidoCard({ reserva, onAtualizado }: { reserva: ReservaComProduto; onA
           </p>
           {reserva.entrega === "entrega" && <p className="text-base text-suave">Entregar em: {reserva.endereco_entrega}</p>}
         </div>
-        <p className="shrink-0 font-titulo text-xl font-extrabold tabular-nums text-rio">{formatarReais(reserva.total)}</p>
+        <p className="shrink-0 font-titulo text-xl font-extrabold tabular-nums text-azul">{formatarReais(reserva.total)}</p>
       </div>
       <div className="mt-2"><StatusReserva status={reserva.status} /></div>
       <form onSubmit={confirmar} className="mt-3">
@@ -247,12 +247,12 @@ function PedidoCard({ reserva, onAtualizado }: { reserva: ReservaComProduto; onA
             placeholder="0000"
             className="campo h-14 w-32 text-center font-titulo text-2xl font-extrabold tracking-[0.3em]"
           />
-          <button type="submit" className="h-14 flex-1 rounded-2xl bg-mata text-base font-bold text-creme">
+          <button type="submit" className="h-14 flex-1 rounded-2xl bg-marinho text-base font-bold text-branco">
             Entreguei
           </button>
         </div>
       </form>
-      {erro && <p role="alert" className="mt-2 text-base text-terracota-forte">{erro}</p>}
+      {erro && <p role="alert" className="mt-2 text-base text-miriti-forte">{erro}</p>}
     </div>
   );
 }

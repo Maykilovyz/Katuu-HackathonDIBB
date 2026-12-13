@@ -4,17 +4,17 @@ import { createClient } from "@supabase/supabase-js";
 import { interpretarMensagem } from "@/lib/whatsapp";
 
 /**
- * Webhook do bot de WhatsApp (Twilio).
- * O produtor manda "tambaqui 10kg 15 reais até 18h" (+ foto opcional)
- * e a oferta é publicada na hora no app.
+ * Webhook do bot de WhatsApp (Twilio), canal do Fecha o Dia.
+ * O pescador manda "pescada 10 kg 18 2h" (+ foto opcional) e o peixe
+ * entra na hora no app. Só peixe inteiro: o resto recebe uma resposta educada.
  *
  * Teste local sem Twilio:
  *   curl -X POST localhost:3000/api/whatsapp \
- *     --data-urlencode "From=whatsapp:+5591900000001" --data-urlencode "Body=tambaqui 10kg 15 reais até 18h"
+ *     --data-urlencode "From=whatsapp:+5591900000001" --data-urlencode "Body=pescada 10 kg 18 2h"
  */
 
 const AJUDA =
-  "Para anunciar, mande assim:\n*produto quantidade preço até hora*\n\nEx: _tambaqui 10kg 15 reais até 18h_\n\nPode mandar com foto! O preço vai baixando sozinho até 60% no fim do prazo.";
+  "Para anunciar peixe inteiro, mande assim:\n*peixe quantidade preço até hora*\n\nEx: _pescada 10 kg 18 2h_ ou _tambaqui 10kg 15 reais até 18h_\n\nSó peixe inteiro, fresco e no gelo (sem posta ou filé). Pode mandar com foto! O preço vai baixando sozinho até 60% no fim do prazo.";
 
 function twiml(mensagem: string) {
   const seguro = mensagem.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -55,7 +55,7 @@ export async function POST(req: Request) {
   const { data: produtor } = await sb.from("produtores").select("id, nome").eq("telefone", telefone).maybeSingle();
   if (!produtor) {
     const site = process.env.NEXT_PUBLIC_SITE_URL;
-    const onde = site ? `em ${site}/produtor` : "no app CirFra, na aba \"Produtor\"";
+    const onde = site ? `em ${site}/produtor` : "no app Katuu, na aba \"Produtor\"";
     return twiml(`Olá! Este número ainda não está cadastrado. Faça seu cadastro ${onde} usando este WhatsApp.`);
   }
 
@@ -74,7 +74,8 @@ export async function POST(req: Request) {
   }
 
   const r = interpretarMensagem(corpo);
-  if ("erro" in r) return twiml(`${r.erro}\n\n${AJUDA}`);
+  // Não é peixe inteiro: só a resposta curta. Faltou algo: o erro e a ajuda.
+  if ("erro" in r) return twiml(r.soPeixe ? r.erro : `${r.erro}\n\n${AJUDA}`);
 
   // Herda origem/ponto da última oferta do produtor (ele costuma repetir)
   const { data: ultima } = await sb
@@ -111,7 +112,7 @@ export async function POST(req: Request) {
 
   const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   return twiml(
-    `✅ Publicado: *${r.produto}*, ${r.quantidade} ${r.unidade}\n` +
+    `✅ Publicado no Fecha o Dia: *${r.produto}*, ${r.quantidade} ${r.unidade}\n` +
       `Preço: ${brl(r.preco)} baixando até ${brl(precoMinimo)}\n` +
       `No ar até ${hora(r.expiraEm)}.\n\nAcompanhe os pedidos no app. Mande *encerrar* se acabar antes.`,
   );

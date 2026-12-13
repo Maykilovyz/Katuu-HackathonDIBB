@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Testes de usabilidade do CirFra.
+ * Testes de usabilidade da Katuu.
  * Rodam no Chrome do sistema, simulando dois celulares:
  * um pequeno (375 × 667, como iPhone SE / Android de entrada) e um comum (Pixel 7).
  *

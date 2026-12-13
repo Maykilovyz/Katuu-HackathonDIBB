@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 
 /**
  * Pergunta antes de uma ação que não tem volta (cancelar pedido, parar de vender).
@@ -26,6 +26,8 @@ export function Confirmar({
   onConfirmar: () => void;
   onFechar: () => void;
 }) {
+  // Páginas visitadas ficam escondidas no DOM: id fixo apontaria para o diálogo de outra página
+  const tituloId = useId();
   const ref = useRef<HTMLDialogElement>(null);
   const seguro = useRef<HTMLButtonElement>(null);
 
@@ -42,16 +44,16 @@ export function Confirmar({
     <dialog
       ref={ref}
       onClose={onFechar}
-      aria-labelledby="confirmar-titulo"
+      aria-labelledby={tituloId}
       className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl bg-superficie p-6 text-texto shadow-flutuante"
     >
-      <h2 id="confirmar-titulo" className="text-xl font-extrabold leading-snug">{titulo}</h2>
+      <h2 id={tituloId} className="text-xl font-extrabold leading-snug">{titulo}</h2>
       {texto && <p className="mt-2 text-base text-suave">{texto}</p>}
       <div className="mt-6 flex flex-col gap-3">
         <button ref={seguro} type="button" onClick={onFechar} className="botao-secundario min-h-14 text-base">
           {manter}
         </button>
-        <button type="button" disabled={ocupado} onClick={onConfirmar} className="min-h-14 rounded-2xl bg-terracota-escuro text-base font-bold text-creme">
+        <button type="button" disabled={ocupado} onClick={onConfirmar} className="min-h-14 rounded-2xl bg-miriti-escuro text-base font-bold text-branco">
           {ocupado ? "Aguarde…" : confirmar}
         </button>
       </div>
