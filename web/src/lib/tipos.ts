@@ -155,9 +155,11 @@ export interface ReservaAgendada {
   total: number | null;
   status: StatusReservaAgendada;
   codigo_retirada: string;
+  qr_token?: string | null;
   criada_em: string;
   conferida_em: string | null;
   paga_em: string | null;
+  retirada_em?: string | null;
 }
 
 /**
@@ -165,4 +167,45 @@ export interface ReservaAgendada {
  */
 export interface ReservaAgendadaComDetalhes extends ReservaAgendada {
   agendamentos: AgendamentoComDetalhes;
+}
+
+// ---------------------------------------------------------------------
+// Verificação de entrega por QR Code (migração 20261215000000)
+// ---------------------------------------------------------------------
+
+export type VerificacaoQr =
+  | { encontrado: false }
+  | {
+      encontrado: true;
+      status: StatusReservaAgendada;
+      especie_nome: string;
+      especie_foto_url: string | null;
+      quantidade_kg: number;
+      peso_real_kg: number | null;
+      total_estimado: number;
+      total: number | null;
+      pescador_primeiro_nome: string;
+      comunidade: string | null;
+      entrega: FormaEntrega;
+      ponto_retirada: string | null;
+      rota_nome: string | null;
+      janela_entrega: string | null;
+      dia_coleta: string;
+      coleta_inicio: string;
+      coleta_fim: string;
+      criada_em: string;
+      conferida_em: string | null;
+      paga_em: string | null;
+      retirada_em: string | null;
+      tentativas_restantes: number;
+      bloqueado: boolean;
+    };
+
+export interface ResultadoConfirmacaoQr {
+  ok: boolean;
+  motivo: "confirmado" | "nao_encontrado" | "ja_entregue" | "nao_pago" | "bloqueado" | "codigo_incorreto";
+  mensagem: string;
+  tentativas_restantes?: number;
+  retirada_em?: string | null;
+  status?: StatusReservaAgendada;
 }

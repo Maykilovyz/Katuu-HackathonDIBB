@@ -20,8 +20,8 @@ export function Navegacao() {
   );
 }
 
-/** Telas com barra de ação própria embaixo ou área própria (ex.: Comprar, Reservar, /pescador). */
-const SEM_BARRA = [/^\/oferta\//, /^\/agendar\/[^/]+/, /^\/pescador(\/|$)/];
+/** Telas com barra de ação própria embaixo ou área própria (ex.: Comprar, Reservar, /pescador, /verificar). */
+const SEM_BARRA = [/^\/oferta\//, /^\/agendar\/[^/]+/, /^\/pescador(\/|$)/, /^\/verificar(\/|$)/];
 
 function NavegacaoAtiva() {
   const pathname = usePathname();

@@ -21,6 +21,7 @@ export function MinhasReservas() {
   const agora = useAgora();
   const [reservas, setReservas] = useState<ReservaComOferta[] | null>(null);
   const [agendadas, setAgendadas] = useState<ReservaAgendadaComDetalhes[] | null>(null);
+  const [codigosEntrega, setCodigosEntrega] = useState<Record<string, { status: "carregando" | "ok" | "erro"; codigo?: string }>>({});
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
@@ -43,6 +44,41 @@ export function MinhasReservas() {
         else setAgendadas(data as ReservaAgendadaComDetalhes[]);
       });
   }, [userId]);
+
+  useEffect(() => {
+    const pagasComQr = (agendadas ?? []).filter((r) => r.status === "paga" && Boolean(r.qr_token));
+    if (pagasComQr.length === 0) return;
+
+    let ativo = true;
+    const sb = supabase();
+
+    Promise.all(
+      pagasComQr.map(async (r) => {
+        try {
+          const { data, error } = await sb.rpc("meu_codigo_entrega", { p_reserva: r.id });
+          if (error) throw error;
+          const texto = typeof data === "string" ? data.trim() : "";
+          if (!/^\d{4}$/.test(texto)) throw new Error("Código inválido");
+          return [r.id, { status: "ok" as const, codigo: texto }] as const;
+        } catch {
+          return [r.id, { status: "erro" as const }] as const;
+        }
+      }),
+    ).then((resultados) => {
+      if (!ativo) return;
+      setCodigosEntrega((atual) => {
+        const proximo = { ...atual };
+        for (const [reservaId, estado] of resultados) {
+          proximo[reservaId] = estado;
+        }
+        return proximo;
+      });
+    });
+
+    return () => {
+      ativo = false;
+    };
+  }, [agendadas]);
 
   const falha = erro ?? erroSessao;
   const carregando = reservas === null || agendadas === null || agora === null;
@@ -111,7 +147,19 @@ export function MinhasReservas() {
                     {r.status === "paga" && (
                       <p className="mt-3 flex items-center justify-between rounded-2xl bg-marinho px-4 py-2 text-branco">
                         <span className="text-base font-semibold">Seu código</span>
-                        <span className="font-titulo text-2xl font-extrabold tracking-[0.25em] text-folha">{r.codigo_retirada}</span>
+                        {r.qr_token ? (
+                          codigosEntrega[r.id]?.status === "ok" && codigosEntrega[r.id]?.codigo ? (
+                            <span className="font-titulo text-2xl font-extrabold tracking-[0.25em] text-folha">
+                              {codigosEntrega[r.id].codigo}
+                            </span>
+                          ) : codigosEntrega[r.id]?.status === "erro" ? (
+                            <span className="text-sm font-semibold text-branco/80">Ver no pedido</span>
+                          ) : (
+                            <span className="text-sm font-semibold text-branco/80">Carregando…</span>
+                          )
+                        ) : (
+                          <span className="font-titulo text-2xl font-extrabold tracking-[0.25em] text-folha">{r.codigo_retirada}</span>
+                        )}
                       </p>
                     )}
                   </Link>

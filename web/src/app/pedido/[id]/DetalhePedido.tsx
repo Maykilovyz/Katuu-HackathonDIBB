@@ -34,7 +34,10 @@ export function DetalhePedido() {
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [confirmarCancelar, setConfirmarCancelar] = useState(false);
-  const [qr, setQr] = useState<string | null>(null);
+  const [qr, setQr] = useState<{ conteudo: string; url: string } | null>(null);
+  const [codigoEntrega, setCodigoEntrega] = useState<string | null>(null);
+  const [carregandoCodigo, setCarregandoCodigo] = useState(false);
+  const [erroCodigo, setErroCodigo] = useState<string | null>(null);
 
   const carregar = useCallback(() => {
     // Link quebrado (id que não é uuid): a tela já mostra "não encontrado"
@@ -66,10 +69,57 @@ export function DetalhePedido() {
     };
   }, [id, carregar]);
 
-  // Depois de pagar: QR com o código, para o agente ler na retirada
-  const conteudoQr = reserva?.status === "paga" ? `KATUU-${reserva.codigo_retirada}-${reserva.id}` : null;
+  const temQrVerificacao = Boolean(reserva?.qr_token);
+
+  const carregarCodigoEntrega = useCallback(async (reservaId: string) => {
+    setCarregandoCodigo(true);
+    setErroCodigo(null);
+    try {
+      await garantirSessao();
+      const { data, error } = await comTempoLimite(supabase().rpc("meu_codigo_entrega", { p_reserva: reservaId }));
+      if (error) throw error;
+      const texto = typeof data === "string" ? data.trim() : "";
+      if (!/^\d{4}$/.test(texto)) throw new Error("Não foi possível carregar o código de entrega.");
+      setCodigoEntrega(texto);
+    } catch (e) {
+      setCodigoEntrega(null);
+      setErroCodigo(mensagemErro(e));
+    } finally {
+      setCarregandoCodigo(false);
+    }
+  }, []);
+
   useEffect(() => {
-    if (conteudoQr) QRCode.toDataURL(conteudoQr, { margin: 1, width: 240, color: { dark: "#06304f" } }).then(setQr);
+    if (reserva?.status !== "paga" || !reserva.qr_token) return;
+    let ativo = true;
+    const reservaId = reserva.id;
+    Promise.resolve().then(() => {
+      if (ativo) void carregarCodigoEntrega(reservaId);
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [reserva?.id, reserva?.status, reserva?.qr_token, carregarCodigoEntrega]);
+
+  // Depois de pagar: com qr_token, o QR abre /verificar/<token>; sem qr_token (demo), mantém o formato atual
+  const conteudoQr =
+    reserva?.status === "paga"
+      ? temQrVerificacao
+        ? typeof window !== "undefined"
+          ? `${window.location.origin}/verificar/${encodeURIComponent(reserva.qr_token!)}`
+          : `/verificar/${encodeURIComponent(reserva.qr_token!)}`
+        : `KATUU-${reserva.codigo_retirada}-${reserva.id}`
+      : null;
+  const qrUrl = conteudoQr && qr?.conteudo === conteudoQr ? qr.url : null;
+  useEffect(() => {
+    if (!conteudoQr) return;
+    let ativo = true;
+    QRCode.toDataURL(conteudoQr, { margin: 1, width: 240, color: { dark: "#06304f" } }).then((url) => {
+      if (ativo) setQr({ conteudo: conteudoQr, url });
+    });
+    return () => {
+      ativo = false;
+    };
   }, [conteudoQr]);
 
   // Ao avançar de fase (reservada → conferida → paga), volta ao topo para o Pix/QR aparecer sem rolar
@@ -230,12 +280,43 @@ export function DetalhePedido() {
           <section className="relative mt-3 overflow-hidden rounded-3xl bg-marinho p-5 text-center text-branco">
             <div aria-hidden className="faixa-katuu absolute inset-0" />
             <p className="relative text-base font-semibold">Seu código</p>
-            <p data-testid="codigo-retirada" className="relative font-titulo text-[3rem] font-extrabold leading-tight tracking-[0.3em] text-folha">
-              {reserva.codigo_retirada}
-            </p>
+            {temQrVerificacao ? (
+              codigoEntrega ? (
+                <p data-testid="codigo-retirada" className="relative font-titulo text-[3rem] font-extrabold leading-tight tracking-[0.3em] text-folha">
+                  {codigoEntrega}
+                </p>
+              ) : carregandoCodigo ? (
+                <p className="relative py-3 text-base font-semibold text-branco/85">Carregando código…</p>
+              ) : (
+                <div role="alert" className="relative my-2 rounded-2xl bg-marinho-escuro/80 p-3 text-sm text-branco">
+                  <p>{erroCodigo ?? "Não foi possível carregar seu código."}</p>
+                  <button
+                    type="button"
+                    onClick={() => carregarCodigoEntrega(reserva.id)}
+                    className="mt-2 inline-flex min-h-10 items-center justify-center rounded-xl bg-branco px-4 text-sm font-bold text-marinho"
+                  >
+                    Tentar de novo
+                  </button>
+                </div>
+              )
+            ) : (
+              <p data-testid="codigo-retirada" className="relative font-titulo text-[3rem] font-extrabold leading-tight tracking-[0.3em] text-folha">
+                {reserva.codigo_retirada}
+              </p>
+            )}
             <p className="relative text-base">{entrega ? "Mostre o código ou o QR para quem entregar." : "Mostre o código ou o QR na hora de pegar o peixe."}</p>
-            {qr ? (
-              <img src={qr} alt={`QR Code do pedido, código ${reserva.codigo_retirada}`} className="relative mx-auto mt-4 size-44 rounded-2xl" />
+            {qrUrl ? (
+              <img
+                src={qrUrl}
+                alt={
+                  temQrVerificacao
+                    ? codigoEntrega
+                      ? `QR Code do pedido, código ${codigoEntrega}`
+                      : "QR Code de verificação do pedido"
+                    : `QR Code do pedido, código ${reserva.codigo_retirada}`
+                }
+                className="relative mx-auto mt-4 size-44 rounded-2xl"
+              />
             ) : (
               <div className="relative mx-auto mt-4 size-44 rounded-2xl bg-marinho-escuro" />
             )}
