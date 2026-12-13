@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/*
+ * Identidade visual CirFra: cor de rio, mata e feira, sem verde neon.
+ *   Mata fechada  #173F2C  base institucional (barra, navegação, títulos)
+ *   Rio profundo  #155E75  dados e preço justo (números, descontos, links de info)
+ *   Terracota     #C65D3B  chamadas e selos (botões de ação, urgência)
+ *   Açafrão       #E3A72F  energia de campanha (destaques; nunca texto pequeno)
+ *   Areia de rio  #F2E6CF  fundos claros quentes
+ *   Açaí escuro   #3B2436  texto e contraste
+ *   Vinho e oliva: apoio, na mesma família terrosa.
+ * Títulos: Bricolage Grotesque 700–800 · Interface e texto: Manrope.
+ */
+@theme inline {
+  --color-mata: #173f2c;
+  --color-mata-escuro: #0f2c1e;
+  --color-mata-claro: #e2e8d8;
+  --color-rio: #155e75;
+  --color-rio-claro: #dbe8e6;
+  --color-terracota: #c65d3b;
+  /* terracota um tom abaixo para texto/botões com letra pequena (contraste AA) */
+  --color-terracota-forte: #b4512f;
+  --color-terracota-claro: #f7dfd2;
+  /* texto sobre terracota-claro (avisos): 5,5:1 */
+  --color-terracota-escuro: #933f22;
+  --color-acafrao: #e3a72f;
+  --color-acafrao-claro: #f7e5bd;
+  --color-areia: #f2e6cf;
+  --color-creme: #fdf8ec;
+  --color-acai: #3b2436;
+  --color-vinho: #7b2d3f;
+  --color-oliva: #5f6e24;
+
+  /* papéis semânticos */
+  --color-fundo: #f2e6cf;
+  --color-superficie: #fdf8ec;
+  --color-borda: #e6d6b8;
+  --color-texto: #3b2436;
+  --color-suave: #6c5864;
+
+  --font-sans: var(--font-manrope);
+  --font-titulo: var(--font-bricolage);
+  --shadow-cartao: 0 1px 0 rgb(59 36 54 / 0.05), 0 10px 24px -18px rgb(59 36 54 / 0.35);
+  --shadow-flutuante: 0 14px 32px -14px rgb(23 63 44 / 0.55);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-fundo);
+    color: var(--color-texto);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    color: var(--color-mata);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rio);
+    outline-offset: 2px;
+  }
+  /* Janela de confirmação (<dialog>) */
+  dialog::backdrop {
+    background: rgb(59 36 54 / 0.45);
+  }
+}
+
+/* Quem pede menos movimento no celular não vê pulsar nem deslizar */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Cartão claro padrão, sobre fundo areia */
+@utility cartao {
+  background: var(--color-superficie);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-cartao);
+}
+
+/* Campos de formulário: preenchidos em areia, borda só no foco */
+@utility campo {
+  height: 3rem;
+  width: 100%;
+  border-radius: 0.875rem;
+  background: var(--color-fundo);
+  border: 1.5px solid transparent;
+  padding: 0 1rem;
+  color: var(--color-texto);
+  &::placeholder {
+    color: #9c8a93;
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-rio);
+    background: var(--color-creme);
+  }
+}
+
+@utility campo-texto {
+  width: 100%;
+  border-radius: 0.875rem;
+  background: var(--color-fundo);
+  border: 1.5px solid transparent;
+  padding: 0.75rem 1rem;
+  color: var(--color-texto);
+  &::placeholder {
+    color: #9c8a93;
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-rio);
+    background: var(--color-creme);
+  }
+}
+
+/* Chamada principal: terracota */
+@utility botao-primario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  width: 100%;
+  border-radius: 1rem;
+  background: var(--color-terracota-forte);
+  color: var(--color-creme);
+  font-weight: 700;
+  transition: background-color 150ms;
+  &:hover {
+    background: #9e4527;
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+/* Ação secundária: contorno rio (como "Pedido confirmado") */
+@utility botao-secundario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  width: 100%;
+  border-radius: 1rem;
+  background: transparent;
+  border: 1.5px solid var(--color-rio);
+  color: var(--color-rio);
+  font-weight: 700;
+  &:hover {
+    background: var(--color-rio-claro);
+  }
+}
+
+/*
+ * Grafismo da marca: curvas do rio com os "nós" (produtor e comprador),
+ * tom sobre tom. Use junto de uma cor de fundo (bg-mata, bg-rio…).
+ */
+@utility padrao-rio {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64'%3E%3Cpath d='M-120 32C-80 52-40 52 0 32S80 12 120 32s80 20 120 0 80-20 120 0' fill='none' stroke='%23fdf8ec' stroke-opacity='.13' stroke-width='13'/%3E%3Ccircle cx='70' cy='56' r='6' fill='%23fdf8ec' fill-opacity='.13'/%3E%3C/svg%3E");
+  background-size: 240px 64px;
+}
+
+/* Variante para fundos claros (areia/açafrão): ondas escuras sutis */
+@utility padrao-rio-claro {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64'%3E%3Cpath d='M-120 32C-80 52-40 52 0 32S80 12 120 32s80 20 120 0 80-20 120 0' fill='none' stroke='%233b2436' stroke-opacity='.06' stroke-width='13'/%3E%3Ccircle cx='70' cy='56' r='6' fill='%233b2436' fill-opacity='.06'/%3E%3C/svg%3E");
+  background-size: 240px 64px;
+}
+
+/* Leaflet: mantém o mapa abaixo da barra de navegação */
+.leaflet-container {
+  z-index: 0;
+  font: inherit;
+}

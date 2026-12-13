@@ -1,0 +1,11 @@
+# segredos e chaves (nunca versionar)
+.env*
+!.env.example
+.vercel
+
+# dependências e builds
+node_modules/
+.next/
+
+# sistema
+.DS_Store
