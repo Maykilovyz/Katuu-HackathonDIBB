@@ -39,7 +39,7 @@ export function PerfilProdutor() {
       .catch((e) => setErro(mensagemErro(e)));
   }, [id]);
 
-  if (erro) return <p role="alert" className="m-4 rounded-2xl bg-terracota-claro p-4 text-base text-terracota-escuro">Não conseguimos carregar agora. Tente de novo.</p>;
+  if (erro) return <p role="alert" className="m-4 rounded-2xl bg-miriti-claro p-4 text-base text-miriti-escuro">Não conseguimos carregar agora. Tente de novo.</p>;
   if (!produtor) return <div className="cartao m-4 h-72 animate-pulse" />;
 
   const nota = produtor.total_avaliacoes ? Number(produtor.nota_media).toFixed(1).replace(".", ",") : null;
@@ -51,7 +51,7 @@ export function PerfilProdutor() {
       </Link>
 
       <section className="mt-4 flex items-center gap-4">
-        <div aria-hidden className="grid size-20 shrink-0 place-items-center rounded-[1.6rem] bg-mata font-titulo text-3xl font-extrabold text-creme">
+        <div aria-hidden className="grid size-20 shrink-0 place-items-center rounded-[1.6rem] bg-marinho font-titulo text-3xl font-extrabold text-branco">
           {produtor.nome.charAt(0)}
         </div>
         <div className="min-w-0">
@@ -59,7 +59,7 @@ export function PerfilProdutor() {
           <p className="text-base text-suave">{rotuloTipo(produtor.tipo)} · {produtor.comunidade ?? "Belém"}</p>
           {nota && (
             <p className="mt-1 text-base">
-              <span className="text-[#C98A12]" aria-hidden>★ </span>
+              <span className="text-miriti" aria-hidden>★ </span>
               <strong>{nota}</strong> <span className="text-suave">({produtor.total_avaliacoes} {produtor.total_avaliacoes === 1 ? "avaliação" : "avaliações"})</span>
             </p>
           )}
@@ -84,7 +84,7 @@ export function PerfilProdutor() {
           <ul className="flex flex-col gap-3">
             {avaliacoes.map((a) => (
               <li key={a.id} className="cartao p-4 text-base">
-                <span className="text-[#C98A12]" aria-label={`${a.nota} de 5 estrelas`}>{"★".repeat(a.nota)}</span>
+                <span className="text-miriti" aria-label={`${a.nota} de 5 estrelas`}>{"★".repeat(a.nota)}</span>
                 <p className="mt-1">{a.comentario}</p>
               </li>
             ))}

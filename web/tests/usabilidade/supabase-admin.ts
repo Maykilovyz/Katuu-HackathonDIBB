@@ -25,5 +25,11 @@ export function supabaseAdmin() {
   return createClient(url, chave, { auth: { persistSession: false } });
 }
 
-/** Todos os produtores criados pelos testes usam telefones nessa faixa. */
+/** Todos os produtores criados pelos testes usam telefones nessa faixa: +55 91 9999 + 4 números. */
 export const PREFIXO_TELEFONE_TESTE = "+55919999";
+
+/**
+ * Filtro (LIKE) que pega SÓ os telefones dos testes: o prefixo + exatamente 4 números.
+ * Um celular de verdade como +55 91 99999-0001 tem 5 números depois do prefixo e não entra.
+ */
+export const FILTRO_TELEFONE_TESTE = `${PREFIXO_TELEFONE_TESTE}____`;

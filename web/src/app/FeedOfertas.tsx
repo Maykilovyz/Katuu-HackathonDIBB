@@ -1,15 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import dynamic from "next/dynamic";
 import { supabase, mensagemErro } from "@/lib/supabase";
-import { CATEGORIAS } from "@/lib/categorias";
 import { useAgora } from "@/hooks/useAgora";
 import { useLocalizacao } from "@/hooks/useLocalizacao";
 import { CartaoOferta } from "@/components/CartaoOferta";
-import { Icone, IconeCategoria } from "@/components/Icone";
-import { Topo } from "@/components/Topo";
-import type { Categoria, OfertaProxima } from "@/lib/tipos";
+import { Icone } from "@/components/Icone";
+import type { OfertaProxima } from "@/lib/tipos";
 
 const Mapa = dynamic(() => import("@/components/Mapa"), {
   ssr: false,
@@ -19,10 +17,14 @@ const Mapa = dynamic(() => import("@/components/Mapa"), {
 /** Distância fixa: escolher "raio em km" é uma decisão a menos para o usuário. */
 const RAIO_KM = 50;
 
+/**
+ * Fecha o Dia: o peixe que sobrou hoje, com o preço baixando até acabar.
+ * Seção secundária do início (a venda principal é o peixe agendado).
+ */
 export function FeedOfertas() {
+  const tituloId = useId();
   const loc = useLocalizacao();
   const agora = useAgora();
-  const [categoria, setCategoria] = useState<Categoria | null>(null);
   const [modo, setModo] = useState<"lista" | "mapa">("lista");
   const [ofertas, setOfertas] = useState<OfertaProxima[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
@@ -30,7 +32,7 @@ export function FeedOfertas() {
   const carregar = useCallback(() => {
     if (!loc) return;
     supabase()
-      .rpc("ofertas_proximas", { p_lat: loc.lat, p_lng: loc.lng, p_raio_km: RAIO_KM, p_categoria: categoria })
+      .rpc("ofertas_proximas", { p_lat: loc.lat, p_lng: loc.lng, p_raio_km: RAIO_KM, p_categoria: "peixe" })
       .then(({ data, error }) => {
         if (error) setErro(mensagemErro(error));
         else {
@@ -38,7 +40,7 @@ export function FeedOfertas() {
           setOfertas(data as OfertaProxima[]);
         }
       });
-  }, [loc, categoria]);
+  }, [loc]);
 
   useEffect(carregar, [carregar]);
 
@@ -57,43 +59,24 @@ export function FeedOfertas() {
   const visiveis = (ofertas ?? []).filter((o) => !agora || new Date(o.expira_em).getTime() > agora);
 
   return (
-    <>
-      <Topo />
-
-      <h1 className="text-[1.75rem] font-extrabold leading-tight">
-        Direto de <span className="text-terracota-forte">quem produz.</span>
-      </h1>
-      <p className="mt-1 text-base text-suave">Comida fresca de hoje, mais barata.</p>
-
-      {/* Categorias: todas à vista (sem arrastar para o lado), ícone + nome, 1 toque filtra */}
-      <div className="mt-4 grid grid-cols-4 gap-2" role="group" aria-label="Escolha o que procura">
-        <BlocoCategoria ativo={categoria === null} onClick={() => setCategoria(null)} rotulo="Tudo">
-          <Icone nome="tudo" tamanho={22} />
-        </BlocoCategoria>
-        {CATEGORIAS.map((c) => (
-          <BlocoCategoria key={c.valor} ativo={categoria === c.valor} onClick={() => setCategoria(c.valor)} rotulo={c.rotulo}>
-            <IconeCategoria categoria={c.valor} tamanho={22} />
-          </BlocoCategoria>
-        ))}
-      </div>
-
-      <div className="mb-3 mt-5 flex items-center justify-between gap-2">
-        {/* Sem GPS não dá para prometer "perto": mostra a cidade */}
-        <h2 className="text-xl font-extrabold">{loc && !loc.real ? "À venda em Belém" : "Perto de você"}</h2>
+    <section id="fecha-o-dia" aria-labelledby={tituloId} className="mt-10">
+      <div className="flex items-center justify-between gap-2">
+        <h2 id={tituloId} className="text-xl font-extrabold">Fecha o Dia</h2>
         <button
           type="button"
           onClick={() => setModo(modo === "mapa" ? "lista" : "mapa")}
-          className="flex h-11 items-center gap-2 rounded-full bg-superficie px-4 text-sm font-bold text-mata shadow-cartao"
+          className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-superficie px-4 text-sm font-bold text-marinho shadow-cartao"
         >
-          <Icone nome={modo === "mapa" ? "outros" : "local"} tamanho={18} />
+          <Icone nome={modo === "mapa" ? "lista" : "local"} tamanho={18} />
           {modo === "mapa" ? "Ver lista" : "Ver no mapa"}
         </button>
       </div>
+      <p className="mb-3 text-base text-suave">Peixe de hoje, preço baixando até acabar.</p>
 
       {erro && (
-        <div role="alert" className="mb-3 rounded-2xl bg-terracota-claro p-4 text-base text-terracota-escuro">
+        <div role="alert" className="mb-3 rounded-2xl bg-miriti-claro p-4 text-base text-miriti-escuro">
           <p>Não conseguimos carregar agora. Verifique a internet.</p>
-          <button type="button" onClick={carregar} className="botao-secundario mt-3 min-h-12 border-terracota-escuro text-terracota-escuro">
+          <button type="button" onClick={carregar} className="botao-secundario mt-3 min-h-12 border-miriti-escuro text-miriti-escuro">
             Tentar de novo
           </button>
         </div>
@@ -101,23 +84,18 @@ export function FeedOfertas() {
 
       {ofertas === null ? (
         erro ? null : (
-        <ul className="flex flex-col gap-3" aria-busy>
-          {[0, 1, 2].map((i) => (
-            <li key={i} className="cartao h-32 animate-pulse" />
-          ))}
-        </ul>
+          <ul className="flex flex-col gap-3" aria-busy>
+            {[0, 1].map((i) => (
+              <li key={i} className="cartao h-32 animate-pulse" />
+            ))}
+          </ul>
         )
       ) : modo === "mapa" && loc ? (
         <Mapa centro={loc} ofertas={visiveis} />
       ) : visiveis.length === 0 ? (
-        <div className="cartao p-8 text-center">
-          <p className="text-lg font-bold">Nada à venda agora</p>
-          <p className="mt-1 text-base text-suave">Quando alguém colocar algo à venda, aparece aqui sozinho.</p>
-          {categoria && (
-            <button type="button" onClick={() => setCategoria(null)} className="botao-secundario mt-5">
-              Ver tudo
-            </button>
-          )}
+        <div className="cartao p-6 text-center">
+          <p className="text-lg font-bold">Nada no Fecha o Dia agora</p>
+          <p className="mt-1 text-base text-suave">Quando sobrar peixe hoje, aparece aqui sozinho.</p>
         </div>
       ) : (
         <ul className="flex flex-col gap-3">
@@ -128,22 +106,6 @@ export function FeedOfertas() {
           ))}
         </ul>
       )}
-    </>
-  );
-}
-
-function BlocoCategoria({ ativo, onClick, rotulo, children }: { ativo: boolean; onClick: () => void; rotulo: string; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={ativo}
-      onClick={onClick}
-      className={`flex h-[4.25rem] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl transition-colors ${
-        ativo ? "bg-mata text-acafrao" : "cartao text-rio"
-      }`}
-    >
-      {children}
-      <span className={`text-sm font-bold ${ativo ? "text-creme" : "text-acai"}`}>{rotulo}</span>
-    </button>
+    </section>
   );
 }

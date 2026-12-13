@@ -1,4 +1,4 @@
-# Guia técnico do CirFra
+# Guia técnico da Katuu
 
 Para quem vai rodar, mudar ou publicar o código. A apresentação do projeto está no
 [README](../README.md).
@@ -28,7 +28,8 @@ npm run dev               # http://localhost:3000
 
 - Painel do banco (Supabase Studio): http://127.0.0.1:54323
 - Recriar banco + dados de demo: `npx supabase db reset` (rodar dentro de `web/`).
-  As ofertas da demo são criadas com horários relativos ao momento do reset.
+  As datas da demo são relativas ao momento do reset: peixe agendado para amanhã e depois de amanhã, e ofertas do Fecha o Dia que vencem entre 1h30 e 6h depois.
+- **Perto da apresentação**, rode `npx supabase db reset` para começar com os quilos cheios e as datas certas. Depois, limpe os dados do site no navegador da demo (ou abra uma janela anônima nova): a sessão anônima antiga aponta para um usuário que o reset apagou, e a reserva pode falhar até essa sessão expirar. Passo a passo da demo: [pitch/demo.md](pitch/demo.md).
 
 ## Publicação (Vercel + Supabase na nuvem)
 
@@ -41,6 +42,9 @@ npm run dev               # http://localhost:3000
   ou pelo painel SQL).
 - A vitrine da demo se renova sozinha: um job `pg_cron` (`renovar-vitrine-demo`, a cada 30 min)
   estica o prazo e repõe o estoque **só** das ofertas dos produtores de demonstração.
+- O mesmo job também renova a **agenda de demonstração**: `renovar_vitrine_demo()` chama `renovar_agendamentos_demo()`. Quando o agendamento demo aberto mais próximo fica para antes de amanhã (hora de Belém), todos os agendamentos demo abertos andam o mesmo número de dias: o mais próximo vira amanhã e o espaçamento se mantém. Só mexe nos agendamentos dos produtores de demonstração (ids `11111111-…`). **Não devolve quilos reservados nem mexe em reservas:** no site publicado, cada ensaio da demo gasta quilos. Reserva de ensaio que não foi paga pode ser cancelada em Meus pedidos, e os quilos voltam.
+- **Nuvem (13/12/2026):** as migrações `peixe_agendado`, `renovar_agendamentos_demo` e `foto_especies` já foram aplicadas no projeto Supabase `cirfra`. Os dados de demonstração da nuvem foram trocados por **UPDATE/INSERT**, sem apagar nada (o conector bloqueia comandos que apagam): os 5 vendedores `11111111-…` viraram pescadores, as 8 ofertas antigas viraram peixe inteiro com foto, e entraram as 3 espécies, a Rota Centro e os 7 agendamentos. Por isso a nuvem tem 8 ofertas no Fecha o Dia, e o `seed.sql` local tem 5. Para refazer do zero numa nuvem nova, use o `seed.sql` (ele não roda sozinho com `db push`).
+- O `db push` aplica só as migrações, não o `seed.sql`. Para a demo funcionar na nuvem, o banco publicado precisa também dos dados de demonstração do peixe agendado (espécies, Rota Centro e agendamentos) e dos produtores de demonstração atualizados (só pescadores e ribeirinhos). Se o banco da nuvem ainda tiver as ofertas do seed antigo (açaí, camarão, verduras, farinha), elas continuam sendo renovadas pelo job até serem apagadas. Rodar o `seed.sql` inteiro na nuvem falha, porque os produtores de id `11111111-…` já existem: é preciso um SQL próprio para isso.
 - Precisa estar ligado no painel: Authentication → Sign In / Providers →
   **Allow anonymous sign-ins** (sem isso, comprar e cadastrar produtor falham).
 - O bot do WhatsApp na nuvem precisa também de `SUPABASE_SECRET_KEY` na Vercel.
@@ -49,33 +53,78 @@ npm run dev               # http://localhost:3000
 
 ```
 supabase/
-  migrations/…_schema_inicial.sql  tabelas, RLS, preço dinâmico, busca, reserva atômica
-  migrations/…_vitrine_demo.sql    renovação automática das ofertas de demonstração
-  seed.sql                          5 produtores e 8 ofertas em Belém e ilhas
+  migrations/…_schema_inicial.sql            tabelas, RLS, preço dinâmico, busca, reserva atômica
+  migrations/…_codigo_numerico.sql           código de retirada de 4 números
+  migrations/…_vitrine_demo.sql              renovação automática das ofertas de demonstração
+  migrations/…_peixe_agendado.sql            espécies, rotas, agendamentos e reservas agendadas
+  migrations/…_renovar_agendamentos_demo.sql agenda de demonstração sempre no futuro
+  migrations/…_foto_especies.sql      foto de catálogo da espécie (ilustrativa; arquivos em web/public/peixes)
+  seed.sql                                   só peixe: 5 pescadores e ribeirinhos, 3 espécies, 1 rota,
+                                             7 agendamentos e 5 ofertas do Fecha o Dia
 docs/
+  fontes.md                         fonte e status de cada número do pitch
   teste-de-usabilidade.md           metas medidas e roteiro de teste com pessoas
   imagens/                          capa e telas usadas no README
+  pitch/                            deck, roteiro, demo, vídeo de 15 s e capturas
 web/tests/usabilidade/             testes de usabilidade (Playwright + axe)
 web/src/
   app/
-    page.tsx, FeedOfertas.tsx       feed (lista/mapa, filtros, tempo real)
-    oferta/[id]/                    detalhe + comprar
-    reserva/[id]/                   Pix, código de retirada, avaliação
-    reservas/                       meus pedidos (código de retirada na lista)
-    produtor/                       cadastro + painel (pedidos ao vivo)
-    produtor/nova-oferta/           publicar excedente em ~30s
+    page.tsx                        início: peixe de amanhã (VitrineAgendados) + Fecha o Dia
+    agendar/                        peixe agendado, filtrado por espécie (?especie=)
+    agendar/[id]/                   tela da reserva: peso estimado, preço com os 10%, coleta, retirada ou entrega
+    pedido/[id]/                    linha do tempo, conferência (demo), Pix de teste com a divisão, código e QR
+    FeedOfertas.tsx                 Fecha o Dia (lista/mapa, tempo real)
+    oferta/[id]/                    Fecha o Dia: detalhe + comprar
+    reserva/[id]/                   Fecha o Dia: Pix, código de retirada, avaliação
+    reservas/                       meus pedidos (agendados e Fecha o Dia, com o código na lista)
+    produtor/                       cadastro + painel do Fecha o Dia (pedidos ao vivo)
+    produtor/nova-oferta/           "Que peixe sobrou hoje?": só peixe inteiro
     produtor/[id]/                  perfil público, o que está à venda, avaliações
-    api/whatsapp/route.ts           bot: "tambaqui 10kg 15 reais até 18h"
-  components/                       Confirmar (diálogo), CartaoOferta, Mapa, Navegacao…
+    api/whatsapp/route.ts           bot do Fecha o Dia: "pescada 10 kg 18 2h"
+  components/
+    VitrineAgendados.tsx            início: botões por espécie e "Para amanhã"
+    CartaoAgendamento.tsx           cartão do peixe agendado
+    FileiraEspecies.tsx             botões de espécie (link no início, filtro em /agendar)
+    LinhaDoTempo.tsx                Reservado → Lote conferido → Pago → Retirado
+    PixDeTeste.tsx                  Pix copia e cola de teste (nada é cobrado)
+    StatusPedido.tsx                etiqueta de status do peixe agendado
+    agendados.ts                    consultas e hooks do peixe agendado
+    Confirmar, CartaoOferta, Mapa, Navegacao…
   lib/
-    preco.ts                        preço dinâmico (mesma regra do SQL), distância
-    whatsapp.ts                     interpretador das mensagens do bot
+    agendamento.ts                  contas do peixe agendado (mesmo arredondamento do SQL), datas de Belém
+    preco.ts                        preço dinâmico do Fecha o Dia (mesma regra do SQL), distância
+    whatsapp.ts                     interpretador das mensagens do bot (recusa o que não é peixe inteiro)
     pix.ts                          gerador de Pix copia e cola
     imagem.ts                       comprime foto antes do upload (sinal fraco)
     nomes.ts                        primeiro nome mantendo "Seu", "Dona"…
 ```
 
 ## Regras de negócio no banco
+
+### Peixe agendado (venda principal)
+
+Migração `20261214000000_peixe_agendado.sql`. O pescador agenda o peixe inteiro, no gelo, para a coleta de um dia na Pedra do Peixe (Ver-o-Peso). O comprador reserva com peso e preço estimados e só paga depois que o lote é conferido na coleta.
+
+| Tabela | O que guarda |
+|---|---|
+| `especies` | nome, peso estimado de um peixe inteiro (`peso_min_kg`, `peso_max_kg`), `em_defeso` (bloqueia reservas novas), ordem de exibição |
+| `rotas` | rota de entrega com bairros, janela e `taxa_entrega`. Fora da rota, só retirada |
+| `agendamentos` | pescador, espécie, `dia_coleta`, janela da coleta (padrão 6h às 9h), quilos previstos e reservados, `preco_kg` (o que o pescador recebe), origem, ponto de retirada, se aceita entrega e a rota. Status `aberto`, `fechado` ou `cancelado` |
+| `reservas_agendadas` | comprador, quilos e preço travados, `taxa_pct` (10%), forma de entrega, `total_estimado`; depois da conferência, `peso_real_kg`, `valor_produto` (pescador), `valor_taxa` (Katuu) e `total`. Status `reservada` → `conferida` → `paga` → `retirada`, ou `cancelada`. Código de retirada de 4 números |
+
+Funções (todas `security definer`, chamadas pelo app com usuário anônimo logado):
+
+- `reservar_agendado(agendamento, kg, nome, telefone, entrega, endereço)`: trava o agendamento, confere status, dia da coleta, defeso, quilos disponíveis, nome, telefone e rota, calcula produto + 10% + taxa de entrega e soma os quilos reservados. Duas pessoas nunca reservam o mesmo último quilo.
+- `demo_conferir_lote(reserva)`: **só para demonstração.** O próprio comprador simula a conferência, e o peso real sai 5% menor que o reservado, para mostrar que o valor final muda. Na operação real, quem pesa e confere é o agente de campo (tela ainda não existe).
+- `confirmar_pagamento_agendado(reserva)`: Pix de teste. Só abre depois da conferência.
+- `cancelar_reserva_agendada(reserva)`: antes de pagar, cancela e devolve os quilos ao agendamento.
+- RLS: espécies, rotas e agendamentos são públicos para leitura; reservas agendadas só se criam e mudam pelas funções, e são visíveis ao comprador e ao pescador dono do agendamento.
+- Realtime: `agendamentos` e `reservas_agendadas` atualizam a tela ao vivo.
+- A mesma conta de dinheiro está em `web/src/lib/agendamento.ts` (`valoresEstimados`, `divisaoPix`), com o arredondamento do Postgres.
+
+Migração `20261214010000_renovar_agendamentos_demo.sql`: cria `renovar_agendamentos_demo()` e faz o `renovar_vitrine_demo()` chamá-la, no mesmo job `renovar-vitrine-demo` (ver "Publicação").
+
+### Fecha o Dia (complemento)
 
 - `preco_atual()`: cai linearmente de `preco_inicial` a `preco_minimo` até `expira_em`.
 - `ofertas_proximas(lat, lng, raio, categoria)`: só ofertas ativas, ordenadas pelo prazo mais próximo do fim.
@@ -87,7 +136,7 @@ web/src/
 
 ```bash
 cd web
-npm run test:usabilidade            # 138 verificações em 2 celulares simulados
+npm run test:usabilidade            # 288 verificações em 2 celulares simulados
 npm run test:usabilidade:relatorio
 ```
 
@@ -99,28 +148,35 @@ para testar com pessoas de verdade: [teste-de-usabilidade.md](teste-de-usabilida
 ```bash
 curl -X POST localhost:3000/api/whatsapp \
   --data-urlencode "From=whatsapp:+5591900000001" \
-  --data-urlencode "Body=tambaqui 10kg 15 reais até 18h"
+  --data-urlencode "Body=pescada 10 kg 18 2h"
 ```
 
-Comandos aceitos: `oi`/`ajuda`, `<produto> <qtd><unidade> <preço> [até HH:MM | N horas]` e `encerrar`.
+Comandos aceitos: `oi`/`ajuda`, `<peixe> <qtd><unidade> <preço> [até HH:MM | N horas]` e `encerrar`.
+O bot publica no Fecha o Dia ("Publicado no Fecha o Dia") e aceita só peixe inteiro: posta, filé, camarão, açaí e outros produtos recebem uma resposta curta e educada.
 Para usar com WhatsApp de verdade: Twilio Sandbox → webhook "When a message comes in"
 apontando para `https://<seu-dominio>/api/whatsapp`. Para validar a assinatura do Twilio,
 configure `TWILIO_AUTH_TOKEN` e `TWILIO_WEBHOOK_URL`.
 
 ## Identidade visual
 
-Segue o guia de marca CirFra, aplicado em `web/src/app/globals.css` e
-`web/src/components/Logo.tsx`:
+Segue o guia de marca Katuu (apresentação da logo), aplicado em `web/src/app/globals.css`,
+`web/src/components/Logo.tsx` e nos arquivos de `web/src/assets/` e `web/src/app/icon.png`.
 
 | Cor | Hex | Uso no app |
 |---|---|---|
-| Mata fechada | `#173F2C` | base: navegação, títulos, blocos de resumo |
-| Rio profundo | `#155E75` | dados e preço justo: descontos, origem, números |
-| Terracota | `#C65D3B` | chamadas: botões de ação, urgência (texto pequeno usa `#B4512F`, contraste AA) |
-| Açafrão | `#E3A72F` | energia: cartão de preço, destaques grandes (nunca texto pequeno em açafrão) |
-| Areia de rio | `#F2E6CF` | fundo do app |
-| Açaí escuro | `#3B2436` | texto |
+| Azul Katuu de fundo | `#003372` | base: barra de navegação, blocos escuros (código de retirada, total vendido) |
+| Azul rio | `#0F5CB2` | ação principal (botões, letra branca 6,6:1), números, links, foco |
+| Azul do meio · Turquesa · Verde rio | `#0097AF` · `#00B29F` · `#2FB97A` | só no degradê (logo e faixas) e em fundos claros de categoria |
+| Verde folha | `#51C257` | destaque sobre o azul Katuu (5,4:1): código, total do dia, categoria ativa |
+| Miriti | `#C96F3B` | acento pontual (estrelas). Texto e urgência usam o miriti forte `#9C5226` (5,3:1) |
+| Tinta | `#06304F` | títulos e texto, sobre o fundo `#F3F6F7` e cartões brancos |
 
-- Títulos e assinatura: **Bricolage Grotesque** 700–800. Interface: **Manrope**.
-- Grafismo: curvas do rio com nós, tom sobre tom (`padrao-rio`, `padrao-rio-claro`).
-- Logo: arco aberto + ponte açafrão + dois nós. Não distorcer, não girar, não recolorir fora da paleta, sem sombra.
+- **Degradê** do azul rio ao verde folha, sempre da esquerda para a direita. Turquesa e verdes
+  não passam no contraste para letra pequena sobre fundo claro: ficam em logo, faixas
+  (`faixa-katuu`, `traco-katuu`) e ícones. O bloco de preço usa `degrade-forte`
+  (azul rio → turquesa fechado), onde a letra branca fica legível do começo ao fim.
+- **Tipografia:** Archivo. Títulos em 800, texto em 400.
+- **Logo:** degradê sobre fundo claro, negativa branca sobre o azul Katuu. Tamanho mínimo
+  na tela: 120 px. Não distorcer, não trocar as cores do degradê, não aplicar sobre foto movimentada.
+- **Ícone do app:** o "k" com o peixe (`web/src/app/icon.png`, `apple-icon.png` e `public/icone-*.png`).
+- Os nomes técnicos de infraestrutura continuam `cirfra` (repositório, projeto Vercel e projeto Supabase).

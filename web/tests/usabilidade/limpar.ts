@@ -1,6 +1,10 @@
-import { supabaseAdmin, PREFIXO_TELEFONE_TESTE } from "./supabase-admin";
+import { supabaseAdmin, FILTRO_TELEFONE_TESTE } from "./supabase-admin";
 
-/** Apaga produtores de teste (ofertas, pedidos e avaliações saem junto, em cascata). */
+/**
+ * Apaga os produtores de teste. Saem junto, em cascata: ofertas do Fecha o Dia
+ * e seus pedidos, avaliações, peixe agendado e as reservas agendadas.
+ * Espécies e rotas são do seed e ficam como estavam.
+ */
 export default async function limpar() {
-  await supabaseAdmin().from("produtores").delete().like("telefone", `${PREFIXO_TELEFONE_TESTE}%`);
+  await supabaseAdmin().from("produtores").delete().like("telefone", FILTRO_TELEFONE_TESTE);
 }

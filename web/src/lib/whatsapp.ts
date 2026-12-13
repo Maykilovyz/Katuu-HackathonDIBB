@@ -1,11 +1,13 @@
 import type { Categoria } from "./tipos";
 
 /**
- * Entende mensagens curtas do produtor, do jeito que se escreve no zap:
+ * Entende mensagens curtas do pescador, do jeito que se escreve no zap:
  *   "tambaqui 10kg 15 reais até 18h"
- *   "açaí 20 litros 12 3h"
- *   "tomate 15kg r$ 6,50 ate 17:30"
- * Formato: <produto> <quantidade+unidade> <preço> [até HH[:MM] | N horas]
+ *   "pescada 10 kg 18 2h"
+ *   "dourada 3 cambadas r$ 40 ate 17:30"
+ * Formato: <peixe> <quantidade+unidade> <preço> [até HH[:MM] | N horas]
+ * A Katuu vende só peixe inteiro, in natura, no gelo: camarão, caranguejo,
+ * açaí, farinha, verdura, fruta, posta e filé recebem uma resposta educada.
  */
 export interface OfertaInterpretada {
   produto: string;
@@ -30,12 +32,32 @@ const PALAVRAS_CATEGORIA: [RegExp, Categoria][] = [
   [/camar[aã]o/, "camarao"],
   [/a[cç]a[ií]/, "acai"],
   [/farinha|tapioca|goma/, "farinha"],
-  [/tambaqui|pescada|filhote|dourada|tucunar[eé]|pirarucu|tainha|mapar[aá]|curimat[aã]|sardinha|peixe|caranguejo|siri|mexilh/, "peixe"],
+  [
+    /tambaqui|pescad|filhote|dourada|tucunar[eé]|pirarucu|tainha|mapar[aá]|curimat[aã]|sardinha|jaraqui|pacu|aracu|acar[aá]|piramutaba|gurijuba|bagre|uritinga|pratiqueira|corvina|robalo|camurim|pirapitinga|tamuat[aá]|tra[ií]ra|til[aá]pia|surubim|peixe/,
+    "peixe",
+  ],
   [/tomate|alface|cheiro|jambu|couve|chic[oó]ria|maxixe|quiabo|cebolinha|coentro|verdura|pimenta|macaxeira|mandioca|ab[oó]bora/, "verduras"],
   [/banana|cupua[cç]u|bacuri|manga|abacaxi|laranja|lim[aã]o|muruci|tapereb[aá]|uxi|pupunha|fruta|cacau|castanha/, "frutas"],
 ];
 
 const num = (s: string) => Number(s.replace(",", "."));
+
+/** Resposta curta para o que não é peixe inteiro (açaí, camarão, posta, filé…). */
+export const SO_PEIXE_INTEIRO = "Por enquanto a Katuu vende só peixe inteiro. Mande, por exemplo: pescada 10 kg 18 2h";
+
+/** Nome que não está na lista de peixes: pode ser um peixe que a gente ainda não conhece. */
+export const PEIXE_DESCONHECIDO =
+  "Não reconheci esse peixe. Por enquanto a Katuu vende só peixe inteiro. Se for peixe, comece com a palavra peixe. Ex: peixe aruanã 10 kg 12 2h";
+
+/** Posta e filé são pescado beneficiado (precisa de inspeção): ficam fora da vitrine. */
+const BENEFICIADO = /^(postas?|fil[eé]s?|filet(s|e|es)?|fil[eé]zinho|fileteado)$/;
+/** Pescado que não é peixe (crustáceo, marisco): também fica fora. */
+const NAO_PEIXE = /(^|\s)(caranguejos?|siris?|mexilh|ostras?|sururu|turu)/;
+
+/** É algo que a Katuu não vende (posta, filé, caranguejo…), mesmo vindo do rio? */
+function foraDaVitrine(produto: string): boolean {
+  return NAO_PEIXE.test(produto) || produto.split(" ").some((p) => BENEFICIADO.test(p));
+}
 
 /** Adivinha a categoria pelo nome do produto ("tambaqui" → peixe). */
 export function adivinharCategoria(produto: string): Categoria {
@@ -51,7 +73,10 @@ function unidadeDe(token: string): string | null {
 /** Belém é UTC-3 o ano todo (sem horário de verão). */
 const FUSO_BELEM_MS = -3 * 3600_000;
 
-export function interpretarMensagem(texto: string, agora = new Date()): OfertaInterpretada | { erro: string } {
+/** soPeixe: a mensagem foi entendida, mas não é peixe inteiro (responder só isso, sem a ajuda inteira). */
+export type ErroMensagem = { erro: string; soPeixe?: boolean };
+
+export function interpretarMensagem(texto: string, agora = new Date()): OfertaInterpretada | ErroMensagem {
   let t = texto.toLowerCase().normalize("NFC").replace(/\s+/g, " ").trim();
 
   // Prazo: "até 18h", "ate 17:30", "até as 18"
@@ -110,11 +135,16 @@ export function interpretarMensagem(texto: string, agora = new Date()): OfertaIn
   }
 
   const produto = resto.join(" ").trim();
-  if (!produto) return { erro: "Não entendi o produto." };
-  if (quantidade === null || quantidade <= 0) return { erro: "Faltou a quantidade (ex: 10kg)." };
-  if (preco === null || preco <= 0) return { erro: "Faltou o preço (ex: 15 reais)." };
+  if (!produto) return { erro: "Não entendi qual é o peixe." };
 
+  // Só peixe inteiro: avisa antes de cobrar quantidade e preço
   const categoria = adivinharCategoria(produto);
+  if (foraDaVitrine(produto) || (categoria !== "peixe" && categoria !== "outros")) return { erro: SO_PEIXE_INTEIRO, soPeixe: true };
+  if (categoria !== "peixe") return { erro: PEIXE_DESCONHECIDO, soPeixe: true };
+
+  if (quantidade === null || quantidade <= 0) return { erro: "Faltou a quantidade (ex: 10 kg)." };
+  if (preco === null || preco <= 0) return { erro: "Faltou o preço (ex: 18 reais)." };
+
   const nome = produto.charAt(0).toUpperCase() + produto.slice(1);
   return { produto: nome, categoria, quantidade, unidade, preco, expiraEm };
 }

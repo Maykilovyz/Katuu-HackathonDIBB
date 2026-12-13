@@ -1,27 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Manrope } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { Navegacao } from "@/components/Navegacao";
 import { AvisoOffline } from "@/components/AvisoOffline";
 import "./globals.css";
 
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["700", "800"] });
+// Archivo (guia Katuu): títulos em 800, texto em 400. Fonte variável: todos os pesos num arquivo.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "CirFra", template: "%s · CirFra" },
-  description: "Direto de quem produz. Excedente fresco de pescadores e agricultores da Amazônia, sem atravessador.",
-  appleWebApp: { capable: true, title: "CirFra", statusBarStyle: "default" },
+  title: { default: "Katuu", template: "%s · Katuu" },
+  description: "Peixe agendado do Ver-o-Peso, em Belém. Pescar melhor. Vender antes. Perder menos.",
+  appleWebApp: { capable: true, title: "Katuu", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2e6cf",
+  themeColor: "#f3f6f7",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${manrope.variable} ${bricolage.variable} h-full antialiased`}>
+    <html lang="pt-BR" className={`${archivo.variable} h-full antialiased`}>
       <body className="min-h-full font-sans">
         <AvisoOffline />
         <div className="mx-auto min-h-dvh max-w-xl pb-28">{children}</div>

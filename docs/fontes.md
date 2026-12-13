@@ -1,0 +1,113 @@
+# Fontes dos números do pitch
+
+Checagem feita em 13/12/2026 sobre o PDF "Katuu pitch" (versão de trabalho, 33 slides). Legenda dos status: **confirmado** (a fonte primária bate) · **confirmado com ressalva** (bate, mas com diferença de ano, recorte ou redação; ver a coluna "Como usar") · **estimativa/hipótese/meta** (número da equipe, com a conta conferida) · **a confirmar** (fonte não encontrada) · **remover ou trocar** (a fonte contradiz o número).
+
+| Nº | Número no pitch | Slide | Fonte (com link) | Ano de referência | Status | Como usar no slide |
+|---|---|---|---|---|---|---|
+| 1 | ~40% da produção de pescado do Pará se perde | 3 | Souza, Silva, Canto e Pontes, "Resíduos de peixe do Mercado de Ferro, Complexo do Ver-o-Peso, Belém, Pará", *Revista Verde* v.14 n.4, p.562-570, 2019, DOI 10.18378/rvads.v14i4.6687 ([página](https://www.gvaa.com.br/revista/index.php/RVADS/article/view/6687), [PDF](https://www.gvaa.com.br/revista/index.php/RVADS/article/download/6687/6944)). O artigo cita "BRASIL, 2014" (relatório do Ministério da Pesca e Aquicultura); esse relatório não foi encontrado online. | Estimativa atribuída ao MPA, **2014**; artigo de 2019 | confirmado com ressalva | "Cerca de 40% do pescado do Pará é desperdiçado, segundo estimativa do Ministério da Pesca (2014) citada em estudo sobre o Ver-o-Peso (Souza et al., 2019)." |
+| 2 | Em 2023, o Pará teve a maior proporção de domicílios em insegurança alimentar do país | 3 | IBGE, PNAD Contínua, Segurança Alimentar, tabela 9552 do SIDRA ([consulta via API](https://apisidra.ibge.gov.br/values/t/9552/n1/all/n3/all/v/9784/p/2023,2024/c1/6795/c12404/109099,109100,109101,109102)); [Brasil de Fato, 27/06/2025](https://brasildefato.com.br/2025/06/27/agricultura-urbana-em-belem-pa-poderia-alimentar-quase-2-milhoes-de-pessoas-por-ano-diz-estudo/); [apresentação IBGE 2024 (10/10/2025)](https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/724f23c52823528787ba0ef28b7940e3.pdf) | 2023 (4º tri); 2024 como alternativa | confirmado com ressalva (**a redação atual está errada para 2023**) | Em 2023 o Pará foi o 1º só em insegurança **moderada ou grave**. Opção A: "Em 2023, o Pará teve a maior proporção de domicílios em insegurança alimentar moderada ou grave do país: 20,3%, 1 em cada 5 (IBGE, PNAD Contínua)". Opção B, mais recente: "Em 2024, o Pará teve a maior proporção de domicílios em insegurança alimentar do país: 44,6% (IBGE, PNAD Contínua)". |
+| 3 | 42% do preço da feira fica com o pescador: R$ 10,50 de R$ 25/kg da pescada amarela | 8, 10 | Rosa e Lobato, "A cadeia produtiva e as margens de comercialização da pescada amarela (*Cynoscion acoupa*) em Belém-PA", cap. 7 de *Ciência e Tecnologia de Alimentos: Pesquisas e Avanços*, Agronfy, 2021, DOI 10.53934/9786599539626.7 ([página](https://agronfy.com.br/editora/ciencia-e-tecnologia-de-alimentos-pesquisas-e-avancos/a-cadeia-produtiva-e-as-margens-de-comercializacao-da-pescada-amarela-cynoscions-acoupa-em-belem-pa), [PDF](https://drive.google.com/file/d/1umCFD4fp4Kolu6mTjRVWZaV2jbK-wtWT/view)) | Preços de **abril de 2019** (capítulo de 2021) | confirmado com ressalva | "42% do preço da feira ficava com o pescador: R$ 10,50 de R$ 25/kg da pescada amarela (Ver-o-Peso, abril de 2019)." Hoje a média no varejo de Belém é R$ 30,93/kg (Dieese-PA, ago/2026, [O Liberal](https://www.oliberal.com/economia/pescados-recuam-pelo-3-mes-consecutivo-nos-mercados-de-belem-veja-o-preco-de-cada-especie-1.1166383)). |
+| 3b | R$ 18/kg no atacado (o feirante paga ao atravessador) | 8, 10 | Mesmo estudo do nº 3 (Tabela 2) | Abril de 2019 | confirmado com ressalva | Manter como "R$ 18/kg, preço do atravessador ao feirante (2019)". O mesmo estudo mostra que o atravessador vende a R$ 15/kg ao supermercado (ver nº 9). |
+| 4 | +24% por quilo para o pescador (R$ 13 em vez de R$ 10,50) | 8 | Conta da equipe sobre o nº 3 | — | hipótese | Conta certa: 13 ÷ 10,50 = 1,238 (+23,8%). Manter "+24% (hipótese)". R$ 13 é hipótese, não preço observado. |
+| 5a | Lucro da canoa: R$ 107 por viagem na safra (3 pescadores) e R$ 3,60 na entressafra | 8 | Araújo, Almeida, Martins, Santos, Santana e Rebello, "Custos de produção e rentabilidade econômica da pesca artesanal em Cuiarana, Salinópolis, Pará, Brasil", *Revista em Agronegócio e Meio Ambiente* v.13 n.3, p.847-865, 2020, DOI 10.17765/2176-9168.2020v13n3p847-865 (site da revista em manutenção em 13/12/2026; lido na [cópia arquivada](https://web.archive.org/web/20220209064855/https://periodicos.unicesumar.edu.br/index.php/rama/article/download/7199/6337/)) | Valores de **2016** (artigo de 2020) | confirmado | Manter como está: "valores de 2016". Lucro líquido médio por viagem da canoa: R$ 107,36 (safra, mar. a jul.) e R$ 3,60 (entressafra, ago. a fev.). |
+| 5b | O combustível é 54% do custo da viagem | 8 | Mesmo estudo do nº 5a | 2016 | confirmado com ressalva | O estudo diz 54% dos **custos variáveis**, não do custo total. Escrever: "O combustível é 54% dos custos variáveis da viagem." (No custo total da canoa, dá cerca de 48%.) |
+| 6 | Mercado: R$ 474 mi (Grande Belém) e R$ 1,75 bi (teto recente) | 9, 23 | Nenhuma fonte da equipe. Uma recomposição com dados públicos (IBGE POF 2017-2018, Censo 2022, Dieese-PA 2026) está na seção "Detalhes" | Sem ano | estimativa da equipe sem método documentado | Manter o rótulo "estimativa da equipe". A recomposição pública dá R$ 406 a 519 mi para a Grande Belém e R$ 1,75 a 1,88 bi para o **Pará inteiro**: a ordem de grandeza se sustenta. Se o R$ 1,75 bi for o Pará inteiro, escrever "Pará (estado)" em vez de "teto recente". |
+| 7 | 25.950 t de piscicultura no Pará (Peixe BR 2025) | 24 | [O Presente Rural, 18/03/2026](https://opresenterural.com.br/producao-de-peixes-avanca-no-para-com-destaque-para-especies-nativas/), citando o **Anuário Peixe BR 2026**. O anuário só baixa com formulário de nome, e-mail e telefone ([peixebr.com.br/anuario](https://www.peixebr.com.br/anuario/)) e não foi aberto. Comparação: [Anuário Peixe BR 2024](https://www.grupoaguasclaras.com.br/AnuarioPeixeBR2024.pdf) (Pará: 24.400 t em 2023) e [Rev. GeSec, 2025](https://ojs.revistagesec.org.br/secretariado/article/download/5324/3547/16870) (Anuário 2025, Pará: 25.420 t em 2024) | **2025** (Anuário 2026) | confirmado com ressalva (**edição e ano estão trocados no slide**) | "25.950 t de peixe de cultivo no Pará em 2025 (Anuário Peixe BR 2026)". O Anuário 2025 dá outro número: 25.420 t em 2024, segundo dois artigos que o citam. Manter o aviso "não inclui pesca de captura". |
+| 8 | Balanceiro do Ver-o-Peso cobra 6% | 10 | Oliveira Neto, *Análise das relações sociais e econômicas no comércio atacadista de pescado fresco no Mercado do Ver-o-Peso*, dissertação, UnB, 2014 ([PDF](https://www.repositorio.unb.br/bitstream/10482/19314/1/2014_FranciscoAbraaoGomesDeOliveiraNeto.pdf)), que cita Batista et al. (2007) e entrevistas com balanceiros. Artigo derivado: RESR v.54 n.3, 2016 ([IDEAS](https://ideas.repec.org/a/ags/revi24/341323.html)) | 2014 | confirmado com ressalva | "No Ver-o-Peso, o balanceiro cobra cerca de 6% do valor da venda, pago por quem vende o peixe (dado de 2014)." Atenção: os 6% saem do vendedor, e os 10% da Katuu saem do comprador. |
+| 9 | Comissão de 10%; comprador paga R$ 14,30/kg; Katuu fica com R$ 1,30/kg; 300 kg por rota = R$ 390 | 10 | Conta da equipe | — | hipótese | As contas batem (ver "Contas conferidas"). Os 10% são sobre o preço do produtor, ou seja, 9,1% do que o comprador paga. Escrever "10% sobre o preço combinado". |
+| 10 | Meta: 50 clientes, R$ 4,68 mi; R$ 93,6 mil por cliente; R$ 7,8 mil por mês | 14 | Meta da equipe | — | meta | As contas batem. Falta dizer se R$ 4,68 mi é o valor dos pedidos ou a receita da Katuu: só a primeira leitura é plausível (ver "Contas conferidas"). |
+| 11 | Food To Save: atuação em Belém "a confirmar" | 12 | [Food To Save, página de Belém](https://www.foodtosave.com.br/onde-estamos/pa/belem) | Consultado em 13/12/2026 | confirmado | "Food To Save: app de sacolas com excedentes de lojas; atua em Belém (36 parceiros em dez/2026, nenhum de peixe)." Tirar o "a confirmar". |
+| 12 | "De cada 50 peixes, 20 se perdem" | 3 | Ilustração derivada do nº 1 | — | estimativa (ilustração) | A conta bate (20 ÷ 50 = 40%), mas os 40% são da produção (volume), não de unidades. Mais fiel: "de cada 10 kg, 4 se perdem". |
+| 13 | ODS 2, 12 e 14 e seus nomes | 30 | [ONU Brasil, ODS](https://brasil.un.org/pt-br/sdgs) | — | confirmado | Os nomes batem: "Fome zero e agricultura sustentável", "Consumo e produção responsáveis", "Vida na água". |
+| 14 | Tambaqui de 2 a 3 kg; coleta das 6h às 9h; piloto de 8 semanas (1-2, 3-5, 6-8) | 6, 15 | Exemplo de tela e proposta da equipe | — | hipótese (ilustrativo) | Já rotulados como "tela ilustrativa" e "proposta". A conta das semanas bate (2 + 3 + 3 = 8). |
+
+## Detalhes
+
+**1. Perda de ~40%.** Souza et al. (2019) escrevem: "Estima-se que o estado do Pará possui 40% da produção de pescado desperdiçada, por falta de infraestrutura nos locais de captura e recepção, ocorrendo desperdício também durante o beneficiamento e comercialização do pescado (BRASIL, 2014)." Nas referências: "BRASIL. Ministério da Pesca e Aquicultura (MPA). Relatório referente à coleta dos dados da produção de pesca e aquicultura realizada pela Secretaria-Executiva do Ministério da Pesca e Aquicultura. 2014." O artigo não traz link nem método para os 40%. Procurei o relatório do MPA no gov.br e em buscas abertas e não o encontrei. Logo, o "dado do governo federal" é de **2014**, e só temos a citação secundária. A descrição do slide ("onde se perde") é fiel ao texto do artigo. O próprio estudo mediu outra coisa: resíduos de peixe no Mercado de Ferro, com coletas em 2015 e 2018.
+
+**2. Insegurança alimentar.** Pela tabela 9552 do SIDRA (PNAD Contínua, 4º trimestre):
+- **2023, insegurança de qualquer grau:** Sergipe 49,3% e Pará 47,8%. **O Pará não foi o 1º.** O Brasil ficou em 27,6%.
+- **2023, moderada ou grave:** Pará 20,4% pela soma dos percentuais arredondados (10,8% + 9,6%), ou 20,35% pelos números absolutos (541 mil de 2.658 mil domicílios). Foi o 1º do país. O IBGE divulgou 20,3%, como cita o Brasil de Fato.
+- **2023, grave:** Pará 9,6%, também o 1º.
+- **2024:** o Pará foi o 1º em qualquer grau (44,6%) e em moderada ou grave (17,1%), mas não em grave (Amapá 9,3%, Pará 7,0%). A apresentação do IBGE de 10/10/2025 confirma: "Pará = 55,4%" é a menor taxa de segurança alimentar, e "Pará = 17,1%" é a maior taxa de moderada ou grave.
+
+O Brasil de Fato (27/06/2025, Mariana Castro) escreve que o Pará "foi o estado que registrou a maior proporção de domicílios em situação de insegurança alimentar" e logo depois esclarece: 20,3% em insegurança "moderada ou grave". O IHU (27/04/2024, reproduzindo a Amazônia Real) também observa que, somando a insegurança leve, Sergipe passaria à frente do Pará. Conclusão: o slide precisa dizer "moderada ou grave" para 2023, ou passar a usar o dado de 2024.
+
+**3 e 3b. Pescada amarela.** Rosa e Lobato aplicaram 18 questionários entre 2 e 16 de abril de 2019 a pescadores, atravessadores, vendedores do Ver-o-Peso, funcionários de um supermercado e consumidores. O texto diz que o produtor "vende para o atacadista (atravessador) o quilograma (kg) da pescada amarela, em média, a R$ 10,50 kg. O atacadista, por sua vez, normalmente, revende ao varejista (feirante) por R$ 18,00 kg. Este último comercializa junto ao consumidor final por um preço médio de R$ 25,00 kg". A Tabela 3 traz a participação do produtor (PP) de 42%. Há um erro de digitação no texto do estudo: uma frase diz "margem do atacado de 15%", mas a tabela e a conta dão 30%. Na cadeia do supermercado, os preços são R$ 10,50, R$ 15,00 e R$ 29,50/kg, com participação do produtor de 36%. A amostra é pequena e os preços são de 2019. Hoje a média da pescada amarela no varejo de Belém é R$ 30,93/kg (Dieese-PA com SEDCON/PMB, agosto de 2026, segundo O Liberal de 08/09/2026).
+
+**4. +24%.** É uma conta sobre um preço hipotético (R$ 13), que precisa ser medido com os pescadores da rota.
+
+**5a e 5b. Canoas de Cuiarana.** O estudo entrevistou 16 pescadores (amostragem "bola de neve") e calculou a depreciação pelo "valor atual (2016)" de cada bem, o que confirma os "valores de 2016". A Tabela 2 traz o lucro líquido médio por viagem da canoa: R$ 107,36 na safra e R$ 3,60 na entressafra. A dispersão é muito alta (desvio-padrão de R$ 180,68 e R$ 121,96). O texto informa: "A pesca artesanal é realizada em média por três pescadores". Sobre o combustível: "Decompondo os custos variáveis, o combustível foi o item de maior representatividade para canoas (54%)". O custo variável da canoa é R$ 86,43 por viagem e o custo total é R$ 98,04, então o combustível é cerca de R$ 46,67, ou 48% do custo total. O estudo também nota que, na entressafra, "em muitas viagens de canoas as receitas não cobrem os custos".
+
+**6. Tamanho do mercado.** Não achei documento da equipe nem fonte externa que traga "R$ 474 mi" ou "R$ 1,75 bi". O status fica "estimativa da equipe sem método documentado". Abaixo vai uma forma de recalcular com fontes públicas. **Não é o método da equipe.**
+
+Insumos, todos abertos em 13/12/2026:
+- **Consumo:** aquisição domiciliar per capita de pescados no Pará de 11,141 kg/ano (IBGE, POF 2017-2018, [tabela 2393](https://apisidra.ibge.gov.br/values/t/2393/n1/all/n2/1/n3/15/v/1207/p/2018/c217/4259,4357,4358,104428)). Para comparar: Norte 9,855 kg e Brasil 2,796 kg.
+- **Gasto:** despesa média mensal familiar com "pescados frescos" no Pará de R$ 32,52, em valores de janeiro de 2018 (POF 2017-2018, [tabela 6972](https://apisidra.ibge.gov.br/values/t/6972/n1/all/n2/1/n3/15/v/1201/p/2018/c339/7999/c12190/103659,103658,103654,103626)).
+- **População** (Censo 2022, [tabela 4709](https://apisidra.ibge.gov.br/values/t/4709/n6/1500800,1501402,1501501,1502400,1504422,1506351,1506500/v/93/p/2022)): Belém, Ananindeua, Marituba, Benevides, Santa Bárbara do Pará e Santa Izabel do Pará somam 2.051.639 habitantes. Com Castanhal, 2.243.895. Pará inteiro: 8.120.131 ([consulta](https://apisidra.ibge.gov.br/values/t/4709/n3/15/v/93/p/2022)).
+- **Domicílios ocupados** (Censo 2022, [tabela 4712](https://apisidra.ibge.gov.br/values/t/4712/n6/1500800,1501402,1501501,1502400,1504422,1506351,1506500/v/381/p/2022)): 662.539 nos 6 municípios e 726.322 com Castanhal.
+- **Preço:** média simples de 23 espécies nos mercados de Belém de R$ 20,76/kg, mediana R$ 19,29/kg (Dieese-PA, ago/2026, via O Liberal).
+- **IPCA:** número-índice de jan/2018 = 4.930,72 e de nov/2026 = 7.734,33, fator 1,5686 ([tabela 1737](https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/201801) e [último mês](https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/last)).
+
+| Recorte | Método A: população × 11,141 kg × R$ 20,76 | Método B: domicílios × R$ 32,52 × 12 × IPCA |
+|---|---|---|
+| 6 municípios | 22.857 t/ano → **R$ 474,5 mi** | R$ 405,6 mi |
+| 7 municípios (com Castanhal) | 24.999 t/ano → R$ 519,0 mi | R$ 444,6 mi |
+| Pará inteiro | 90.466 t/ano → R$ 1,745 bi (com a mediana R$ 19,29) a R$ 1,878 bi (com a média) | — |
+
+A coincidência do Método A com os R$ 474 mi não prova que foi esse o método da equipe. Também sugere que os R$ 1,75 bi podem ser o Pará inteiro, e não um "teto" da Grande Belém. Limites da recomposição:
+- A POF mede só compras **para o domicílio**: restaurantes e consumo fora de casa ficam de fora.
+- O padrão de consumo é de 2017-2018, e a média é do Pará, aplicada à região metropolitana.
+- O preço é de varejo, por média simples, sem ponderar volume por espécie.
+- "Família" da POF não é exatamente igual a domicílio.
+- O IPCA usado é o geral, não o do pescado.
+
+**7. Piscicultura.** O O Presente Rural (18/03/2026) diz: "De acordo com dados do Anuário de Psicultura Brasileiro PeixeBR 2026, o estado alcançou 25.950 toneladas de peixes nativos em 2025, resultado 2,2% superior ao registrado no ano anterior". O mesmo texto dá a divisão: nativos 25 mil t, tilápia cerca de 900 t e outras cerca de 80 t, o que soma cerca de 25,98 mil t. Ou seja, 25.950 t parece ser o **total** da piscicultura, e a palavra "nativos" na primeira frase parece imprecisa. O total também é coerente com os 25.420 t de 2024 (+2,1%). Os 25.420 t de 2024, que vêm do Anuário 2025, aparecem em dois artigos acadêmicos: GeSec 2025 (24.100 t de nativos, 1.050 t de tilápia, 270 t de outras; e "de 24.400 para 25.420 toneladas, um aumento de apenas 4,18%") e Curuçá, Rev. Ambiente UERR, [PDF](https://periodicos.uerr.edu.br/index.php/ambiente/en/article/download/1748/1015). O Anuário 2024 (PDF aberto) traz o Pará em 13º lugar, com 24.400 t em 2023, 25.120 t em 2022 e 24.800 t em 2021. Conclusão: o número do slide é de 2025 e vem do Anuário **2026**, não do 2025. O slide acerta ao dizer que piscicultura não inclui pesca de captura.
+
+**8. Balanceiro, 6%.** Na dissertação de Oliveira Neto (UnB, 2014): "Os balanceiros recebem por seu trabalho uma comissão de 6% do valor das transações (BATISTA et al, 2007)". Em outro trecho, o autor descreve "a padronização de uma comissão de venda de 6% ao balanceiro, que representa uma convenção de funcionamento deste mercado". Um balanceiro entrevistado diz: "desde quando eu vim pra cá, junto com meu pai, há 20 anos atrás, era cobrado 6%". Há exceção: "Um dia desses eu cobrei 4 (%) do cara. Eu não tinha um centavo colocado no barco". A comissão é paga pelo dono do peixe (pescador ou aquicultor) e está ligada ao financiamento do barco pelo balanceiro. A mesma fonte estima que 60% das operações são feitas "no fiado", o que reforça o slide 19, "o atravessador também é banco".
+
+**9. Comissão de 10%.** As contas estão em "Contas conferidas". O mesmo estudo do nº 3 mostra o atravessador vendendo a R$ 15,00/kg ao supermercado. Para compradores de volume, os R$ 14,30 da Katuu ficariam só R$ 0,70/kg abaixo (−4,7%), e não R$ 3,70 abaixo como na comparação com os R$ 18 do feirante. Vale citar na banca.
+
+**10. Meta.** As contas batem. A base da meta não está definida, e a leitura muda tudo (ver "Contas conferidas").
+
+**11. Food To Save.** A página oficial de Belém diz: "Encontre 36 parceiros da Food To Save em Belém-PA e salve Sacolas Surpresa com desconto". A lista tem padarias, cafeterias, docerias, hotéis, pizzaria e uma hamburgueria em bairros como Batista Campos, Umarizal, Nazaré, Marco, Pedreira, Sacramenta e Icoaraci. Nenhum parceiro é peixaria ou vende pescado. A atuação em Belém está confirmada. Como concorrente direto em peixe agendado, o Food To Save é fraco.
+
+**12 a 14.** São ilustrações e propostas. Já estão rotuladas e as contas batem.
+
+## Contas conferidas
+
+| Conta | Resultado | Situação |
+|---|---|---|
+| 20 ÷ 50 (slide 3) | 40% | ok |
+| R$ 10,50 ÷ R$ 25 | 42% | ok (participação do produtor) |
+| (R$ 18 − R$ 10,50) ÷ R$ 25 | 30% de margem do atravessador | ok (o estudo escreve 15% numa frase, mas é erro de digitação) |
+| (R$ 25 − R$ 18) ÷ R$ 25 | 28% de margem do feirante | ok |
+| R$ 13 ÷ R$ 10,50 | 1,238, ou +23,8% | ok, arredondado para +24% |
+| R$ 13 × 10% | R$ 1,30/kg | ok |
+| R$ 13 + R$ 1,30 | R$ 14,30/kg | ok |
+| R$ 1,30 ÷ R$ 14,30 | 9,1% do valor pago pelo comprador | atenção à redação: 10% sobre o preço combinado |
+| R$ 14,30 contra R$ 18 (feirante) | −20,6% | ok |
+| R$ 14,30 contra R$ 15 (supermercado, mesmo estudo) | −4,7% | margem pequena para compradores de volume |
+| 300 kg × R$ 1,30 | R$ 390 por rota | ok |
+| R$ 4,68 mi ÷ 50 | R$ 93.600 por cliente | ok |
+| R$ 93.600 ÷ 12 | R$ 7.800 por mês | ok |
+| Se R$ 4,68 mi = valor dos pedidos (R$ 14,30/kg) | 327 t/ano; cerca de 1.091 rotas de 300 kg (cerca de 21 por semana); receita da Katuu ≈ R$ 425 mil/ano; por cliente ≈ 545 kg/mês | plausível |
+| Se R$ 4,68 mi = receita da Katuu (R$ 1,30/kg) | 3.600 t/ano = 12.000 rotas de 300 kg; por cliente ≈ 6 t/mês | implausível para restaurante; também seria de 14% a 16% do volume domiciliar estimado da Grande Belém |
+| R$ 4,68 mi ÷ R$ 474 mi | 0,99% | só faz sentido se as duas cifras forem valor de vendas |
+| Lucro da canoa na safra, R$ 107,36 | média com desvio-padrão de R$ 180,68 | ok, mas muito disperso |
+| 54% × R$ 86,43 (custo variável) | R$ 46,67, ou 47,6% do custo total (R$ 98,04) | o slide deve dizer "custos variáveis" |
+| Pará 2023, moderada ou grave: (286 + 255) ÷ 2.658 mil domicílios | 20,35% | ok, o IBGE divulgou 20,3% |
+| Semanas do piloto: 2 + 3 + 3 | 8 | ok |
+
+## Pendências para a equipe
+
+1. **Mercado (slides 9 e 23).** Documentar o método dos R$ 474 mi e dos R$ 1,75 bi: municípios incluídos, consumo per capita, preço, ano e se entram restaurantes. Dizer se R$ 1,75 bi é o Pará inteiro. Se o método for parecido com o Método A acima, citar POF 2017-2018, Censo 2022 e Dieese-PA.
+2. **Base da meta (slide 14).** Definir se R$ 4,68 mi é o valor dos pedidos ou a receita da Katuu, e em quanto tempo. Pelas contas, só a leitura "valor dos pedidos em 12 meses" fica plausível.
+3. **Anuário Peixe BR 2026 (slide 24).** Baixar pelo formulário do site (pede nome, e-mail e telefone, então só a equipe pode preencher). Conferir na tabela estadual se 25.950 t é o total do Pará ou só os nativos. Corrigir a edição para "2026" e o ano para "2025".
+4. **Insegurança alimentar (slide 3).** Decisão da equipe (13/12/2026): **manter a redação do pitch**, citando o Brasil de Fato (jun/2025). Fica o alerta para a banca: no IBGE (SIDRA 9552), em 2023 o Pará foi o 1º em insegurança moderada ou grave (20,3%) e o 2º em qualquer grau (47,8%, atrás de Sergipe, 49,3%); em 2024 foi o 1º em qualquer grau (44,6%). Se alguém perguntar, responder com esses números.
+5. **Relatório MPA 2014 (slide 3).** Se quiserem a fonte primária dos 40%, pedir pelo Fala.BR (Lei de Acesso à Informação) ao MPA o "Relatório referente à coleta dos dados da produção de pesca e aquicultura" de 2014. Senão, manter a redação "estimativa do MPA (2014) citada por Souza et al. (2019)".
+6. **Preços da pescada amarela (slides 8 e 10).** Atualizar R$ 10,50, R$ 18 e R$ 25 com pescadores e feirantes da rota, porque são de abril de 2019. Hoje o varejo está em cerca de R$ 31/kg. Medir também quanto restaurantes pagam hoje (entre R$ 15 e R$ 18?).
+7. **Balanceiro (slide 10).** Confirmar em campo se a comissão ainda é 6% e se é sempre paga por quem vende (dado de 2014).
+8. **Canoas (slide 8).** Confirmar se os pescadores da rota se parecem com os de Cuiarana (canoa com motor rabeta, 3 pescadores) e atualizar os custos (valores de 2016, combustível incluído).
+9. **Hipóteses do modelo (slides 10 e 11).** R$ 13/kg, 300 kg por rota, custo de gelo, caixa e agente de campo: só o piloto mede.
+10. **Food To Save (slide 12).** Tirar o "a confirmar" e decidir se ele continua na tabela de concorrência, já que não vende peixe em Belém.

@@ -9,7 +9,7 @@ export function Contador({ expiraEm, agora, compacto = false }: { expiraEm: stri
   return (
     <span
       className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-bold tabular-nums ${
-        ms <= 0 ? "bg-borda text-suave" : urgente ? "bg-terracota-forte text-creme" : "bg-fundo text-acai"
+        ms <= 0 ? "bg-borda text-suave" : urgente ? "bg-miriti-forte text-branco" : "bg-fundo text-tinta"
       }`}
     >
       <Icone nome="relogio" tamanho={15} espessura={2.2} />

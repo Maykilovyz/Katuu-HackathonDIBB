@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { BAIRRO_TESTE, RUA_TESTE, dado } from "./dados-de-teste";
 
 /**
  * Métricas de usabilidade pensadas para quem tem pouca prática com celular.
@@ -10,6 +11,8 @@ export const META = {
   alvoDeToque: 44,
   /** Menor texto aceitável na interface (px CSS). */
   textoMinimo: 14,
+  /** Altura mínima do botão principal de uma tela (ex.: “Reservar”). */
+  botaoPrincipal: 56,
 };
 
 /** Conta toques numa jornada, como um observador faria com papel e caneta. */
@@ -72,8 +75,8 @@ export async function alvosDeToqueGrandes(page: Page) {
       .querySelectorAll("a[href], button, select, textarea, summary, input:not([type=hidden])")
       .forEach((el) => {
         if (el.closest(".leaflet-container")) return;
-        // Rádio/checkbox escondido: quem recebe o toque é o <label> em volta
-        if (el instanceof HTMLInputElement && ["radio", "checkbox"].includes(el.type)) {
+        // Rádio, caixa ou arquivo escondido: quem recebe o toque é o <label> em volta
+        if (el instanceof HTMLInputElement && ["radio", "checkbox", "file"].includes(el.type)) {
           const label = el.closest("label");
           if (label) return alvos.add(label);
         }
@@ -144,4 +147,88 @@ export async function abrir(page: Page, caminho: string) {
 /** Cartão de uma oferta de teste no feed. */
 export function cartaoDaOferta(page: Page, produto: string) {
   return page.getByRole("link", { name: new RegExp(produto) }).first();
+}
+
+/**
+ * A página que está na tela. O Next guarda até 3 páginas já visitadas escondidas
+ * no DOM (display: none): procurar por papel dentro de `tela()` ignora as escondidas.
+ */
+export function tela(page: Page) {
+  return page.getByRole("main");
+}
+
+/** "R$ 1.234,56" → 1234.56 */
+export function reais(texto: string): number {
+  const m = texto.match(/R\$\s*(-?[\d.]+,\d{2})/);
+  if (!m) throw new Error(`não achei um valor em reais em “${texto}”`);
+  return Number(m[1].replace(/\./g, "").replace(",", "."));
+}
+
+/** 2.5 → "2,5" (como o app escreve quilos). */
+export function kg(valor: number): string {
+  return valor.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+}
+
+/** 16.5 → "16,50" (sem o “R$”). */
+export function emReais(valor: number): string {
+  return valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/** Arredonda em centavos, como o round(x, 2) do banco. */
+export function centavos(valor: number): number {
+  return Math.round(Number((valor * 100).toPrecision(12))) / 100;
+}
+
+/** Valor em reais de uma linha “rótulo → valor” (<dt>/<dd>) dentro do escopo. */
+export async function valorDaLinha(escopo: Locator, rotulo: RegExp): Promise<number> {
+  const dd = escopo.locator("dt").filter({ hasText: rotulo }).locator("xpath=following-sibling::dd[1]");
+  return reais(await dd.innerText());
+}
+
+/** Escolhe “Receber em casa” tocando no cartão da opção (o rádio em si é invisível). */
+export async function escolherEntrega(page: Page) {
+  const radio = page.getByRole("radio", { name: /Receber em casa/ });
+  await tela(page).locator("label").filter({ has: radio }).click();
+  await expect(tela(page).getByRole("radio", { name: /Receber em casa/ })).toBeChecked();
+}
+
+/** A barra de navegação de baixo (fica fora do <main>). */
+export function navegacao(page: Page) {
+  return page.getByRole("navigation", { name: "Navegação principal" });
+}
+
+/** Do detalhe do peixe agendado até a tela do pedido (nome e WhatsApp preenchidos). */
+export async function reservarAgendado(
+  page: Page,
+  { id = dado("AGENDADO_ID"), entrega = false, nome = "Ana", whatsapp = "(91) 98888-7777" }: { id?: string; entrega?: boolean; nome?: string; whatsapp?: string } = {},
+) {
+  await abrir(page, `/agendar/${id}`);
+  const main = tela(page);
+  if (entrega) {
+    await escolherEntrega(page);
+    await main.getByRole("group", { name: "Bairro" }).getByText(BAIRRO_TESTE, { exact: true }).click();
+    await main.getByRole("textbox", { name: "Rua e número" }).fill(RUA_TESTE);
+  }
+  await main.getByRole("textbox", { name: "Seu nome" }).fill(nome);
+  await main.getByRole("textbox", { name: "Seu WhatsApp" }).fill(whatsapp);
+  await main.getByRole("button", { name: "Reservar", exact: true }).click();
+  await page.waitForURL(/\/pedido\//);
+  await expect(linhaDoTempo(page)).toBeVisible();
+}
+
+/** A linha do tempo do pedido agendado (Reservado → Lote conferido → Pago → Retirado). */
+export function linhaDoTempo(page: Page) {
+  return tela(page).getByRole("list", { name: "Andamento do pedido" });
+}
+
+/** Demonstração: o agente “pesa” o lote e o pedido passa a “Falta pagar”. */
+export async function simularConferencia(page: Page) {
+  await tela(page).getByRole("button", { name: "Simular conferência", exact: true }).click();
+  await expect(tela(page).getByText("Falta pagar", { exact: true })).toBeVisible();
+}
+
+/** Toca em “Já paguei” e espera o código de retirada aparecer. */
+export async function pagarAgendado(page: Page) {
+  await tela(page).getByRole("button", { name: "Já paguei" }).click();
+  await expect(tela(page).getByTestId("codigo-retirada")).toBeVisible();
 }

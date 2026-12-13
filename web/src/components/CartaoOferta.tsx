@@ -27,7 +27,7 @@ export function CartaoOferta({ oferta, agora, distanciaKm }: { oferta: DadosCart
             de <s>{formatarReais(oferta.preco_inicial)}</s> por
           </p>
         )}
-        <p className="font-titulo text-[1.45rem] font-extrabold leading-tight tabular-nums text-acai">
+        <p className="font-titulo text-[1.45rem] font-extrabold leading-tight tabular-nums text-tinta">
           {formatarReais(preco)} <span className="font-sans text-base font-semibold text-suave">{porUnidade(oferta.unidade)}</span>
         </p>
         {deQuem && <p className="truncate text-sm text-suave">{deQuem}</p>}
@@ -35,15 +35,15 @@ export function CartaoOferta({ oferta, agora, distanciaKm }: { oferta: DadosCart
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
           <Contador expiraEm={oferta.expira_em} agora={agora} />
           {distanciaKm !== undefined && (
-            <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-acai">
-              <Icone nome="local" tamanho={16} className="text-rio" />
+            <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-tinta">
+              <Icone nome="local" tamanho={16} className="text-azul" />
               <span className="sr-only">Distância: </span>
               {formatarDistancia(distanciaKm)}
             </span>
           )}
         </div>
       </div>
-      <Icone nome="seta" tamanho={22} className="shrink-0 text-mata" />
+      <Icone nome="seta" tamanho={22} className="shrink-0 text-marinho" />
     </Link>
   );
 }
