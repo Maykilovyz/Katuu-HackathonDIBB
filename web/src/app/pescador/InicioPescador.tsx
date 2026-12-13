@@ -128,6 +128,13 @@ export function InicioPescador() {
               <span className="mt-3 text-base font-extrabold">Defeso e regras</span>
             </Link>
           </div>
+          <Link
+            href="/reconhecer"
+            className="mt-3 flex min-h-14 items-center justify-center gap-2 rounded-3xl bg-marinho px-4 text-lg font-extrabold text-branco shadow-cartao ring-2 ring-folha transition-transform active:scale-[0.99]"
+          >
+            <Icone nome="camera" tamanho={24} />
+            Reconhecer peixe pela foto
+          </Link>
         </section>
 
         <section aria-labelledby={pedidoId} className="mt-5">

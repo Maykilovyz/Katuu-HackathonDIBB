@@ -16,10 +16,10 @@ export default function PaginaReconhecer() {
     <main className="px-4">
       <Topo
         direita={
-          <Link href="/" className="min-h-11 inline-flex items-center">
+          <Link href="/pescador" className="min-h-11 inline-flex items-center">
             <Chip>
               <Icone nome="voltar" tamanho={16} />
-              Início
+              Voltar
             </Chip>
           </Link>
         }
