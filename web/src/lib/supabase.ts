@@ -1,18 +1,27 @@
 "use client";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { criarClienteDemo } from "./supabaseDemo";
 
 let cliente: SupabaseClient | null = null;
 
-/** Cliente Supabase do navegador (singleton). */
+/** Verdadeiro quando as variáveis do Supabase não estão configuradas (roda em memória + localStorage). */
+export function modoDemonstracao(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const chave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+  return !url || !chave;
+}
+
+/** Cliente Supabase do navegador (singleton). Sem credenciais, usa o cliente de demonstração local. */
 export function supabase(): SupabaseClient {
   if (!cliente) {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const chave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+    const chave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
     if (!url || !chave) {
-      throw new Error("Configure NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY em web/.env.local");
+      cliente = criarClienteDemo() as unknown as SupabaseClient;
+    } else {
+      cliente = createClient(url, chave);
     }
-    cliente = createClient(url, chave);
   }
   return cliente;
 }

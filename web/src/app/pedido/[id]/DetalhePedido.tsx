@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- QR gerado localmente em data URL */
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import QRCode from "qrcode";
@@ -71,6 +71,15 @@ export function DetalhePedido() {
   useEffect(() => {
     if (conteudoQr) QRCode.toDataURL(conteudoQr, { margin: 1, width: 240, color: { dark: "#06304f" } }).then(setQr);
   }, [conteudoQr]);
+
+  // Ao avançar de fase (reservada → conferida → paga), volta ao topo para o Pix/QR aparecer sem rolar
+  const statusAnterior = useRef(reserva?.status);
+  useEffect(() => {
+    if (reserva?.status && statusAnterior.current && statusAnterior.current !== reserva.status) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    statusAnterior.current = reserva?.status;
+  }, [reserva?.status]);
 
   async function acao(fn: Acao) {
     setOcupado(true);

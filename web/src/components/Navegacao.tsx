@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -25,6 +25,23 @@ const SEM_BARRA = [/^\/oferta\//, /^\/agendar\/[^/]+/];
 
 function NavegacaoAtiva() {
   const pathname = usePathname();
+  const caminhoAnterior = useRef(pathname);
+
+  useEffect(() => {
+    if (caminhoAnterior.current === pathname) return;
+    caminhoAnterior.current = pathname;
+    if (
+      pathname === "/produtor" ||
+      pathname === "/produtor/nova-oferta" ||
+      pathname === "/reconhecer" ||
+      pathname.startsWith("/pedido/") ||
+      pathname.startsWith("/agendar/") ||
+      pathname.startsWith("/oferta/")
+    ) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
+
   if (SEM_BARRA.some((r) => r.test(pathname))) return null;
   return <BarraNavegacao pathname={pathname} />;
 }

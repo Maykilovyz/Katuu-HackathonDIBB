@@ -1,7 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- prévia local da foto */
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase, mensagemErro, comTempoLimite } from "@/lib/supabase";
@@ -11,6 +10,7 @@ import { useMeuProdutor } from "@/hooks/useMeuProdutor";
 import { useAgora } from "@/hooks/useAgora";
 import { lerLocal, gravarLocal } from "@/lib/local";
 import { Icone } from "@/components/Icone";
+import { ReconhecerPeixe, type ReconhecimentoConfirmado } from "@/components/ReconhecerPeixe";
 
 /** A Katuu vende só peixe inteiro, in natura, no gelo (sem filé, posta, camarão ou açaí). */
 const CATEGORIA = "peixe";
@@ -41,7 +41,8 @@ export function NovaOferta() {
   const { userId, produtor, erro: erroPerfil } = useMeuProdutor();
 
   const [foto, setFoto] = useState<File | null>(null);
-  const [previa, setPrevia] = useState<string | null>(null);
+  const [fotoRecusada, setFotoRecusada] = useState<string | null>(null);
+  const [analisandoFoto, setAnalisandoFoto] = useState(false);
   const [produto, setProduto] = useState("");
   const [quantidade, setQuantidade] = useState("");
   const [unidade, setUnidade] = useState("kg");
@@ -61,17 +62,29 @@ export function NovaOferta() {
   // Padrão: o segundo horário (dá tempo de vender sem ficar tarde demais)
   const prazo = opcoes.find((o) => o.valor === prazoEscolhido)?.valor ?? opcoes[1]?.valor ?? null;
 
-  function escolherFoto(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    setFoto(f);
-    setPrevia(URL.createObjectURL(f));
-  }
+  const aoReconhecer = useCallback((dados: ReconhecimentoConfirmado | null) => {
+    if (!dados) {
+      setFoto(null);
+      return;
+    }
+    setFoto(dados.arquivo);
+    setFotoRecusada(null);
+    if (dados.especieChave !== "outra" || dados.especieRotulo !== "Outra espécie") {
+      setProduto(dados.especieRotulo);
+    }
+  }, []);
+
+  const aoRecusarFoto = useCallback((motivo: string | null) => {
+    setFotoRecusada(motivo);
+    if (motivo) setFoto(null);
+  }, []);
 
   async function publicar(e: React.FormEvent) {
     e.preventDefault();
     if (!produtor || !userId) return;
     setErro(null);
+    if (analisandoFoto) return setErro("Aguarde a análise da foto terminar.");
+    if (fotoRecusada) return setErro("A foto enviada não parece ser de um peixe. Troque a foto antes de publicar.");
     const min = Number(precoMinimo.replace(",", "."));
     const qtd = Number(quantidade.replace(",", "."));
     if (!valor || !qtd) return setErro("Preencha quanto tem e o preço.");
@@ -129,17 +142,13 @@ export function NovaOferta() {
         <h1 className="text-[1.7rem] font-extrabold leading-tight">Que peixe sobrou hoje?</h1>
       </header>
 
-      <label className="cartao relative grid h-44 cursor-pointer place-items-center overflow-hidden text-center">
-        {previa ? (
-          <img src={previa} alt="Foto do peixe" className="absolute inset-0 size-full object-cover" />
-        ) : (
-          <span className="flex flex-col items-center gap-2 text-lg font-bold text-marinho">
-            <span className="grid size-16 place-items-center rounded-full bg-marinho text-branco"><Icone nome="camera" tamanho={30} /></span>
-            Tirar foto do peixe
-          </span>
-        )}
-        <input type="file" accept="image/*" capture="environment" onChange={escolherFoto} className="sr-only" />
-      </label>
+      <ReconhecerPeixe
+        titulo="Foto do peixe"
+        subtitulo="Tire foto ou escolha da galeria para identificar a espécie automaticamente."
+        onAlterar={aoReconhecer}
+        onRecusa={aoRecusarFoto}
+        onAnalisando={setAnalisandoFoto}
+      />
 
       <section className="cartao flex flex-col gap-5 p-5">
         <div>
@@ -213,8 +222,8 @@ export function NovaOferta() {
 
       {erro && <p role="alert" className="rounded-2xl bg-miriti-claro p-4 text-base text-miriti-escuro">{erro}</p>}
 
-      <button type="submit" disabled={enviando} className="botao-primario mb-2 min-h-16 text-lg">
-        {enviando ? "Aguarde…" : "Colocar à venda"}
+      <button type="submit" disabled={enviando || analisandoFoto || Boolean(fotoRecusada)} className="botao-primario mb-2 min-h-16 text-lg">
+        {enviando ? "Aguarde…" : analisandoFoto ? "Analisando foto…" : fotoRecusada ? "Troque a foto por um peixe" : "Colocar à venda"}
       </button>
     </form>
   );
