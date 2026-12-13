@@ -101,3 +101,52 @@ update public.ofertas set foto_url = case
     when produto ilike 'pratiqueira%' then '/peixes/pratiqueira.jpg'
   end
  where produtor_id::text like '11111111-0000-0000-0000-%';
+
+-- ---------------------------------------------------------------------
+-- Área do pescador (demonstração): histórico do Seu Raimundo
+-- Espelha as telas do app do pescador: 1 pedido para amanhã (20 kg a
+-- R$ 13/kg = R$ 260 a receber) e 3 entregas pagas no mês (R$ 412).
+-- Compradores fictícios, só no banco local. O e-mail usa o domínio
+-- reservado .invalid, para nunca chegar a ninguém.
+-- ---------------------------------------------------------------------
+insert into auth.users (id, instance_id, aud, role, email, created_at, updated_at,
+                        raw_app_meta_data, raw_user_meta_data)
+values
+  ('55555555-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000000',
+   'authenticated', 'authenticated', 'comprador-demo-1@katuu.invalid', now(), now(),
+   '{"provider":"email","providers":["email"]}', '{}');
+
+-- Viagens já feitas (fechadas: a renovação da agenda demo não mexe nelas)
+insert into public.agendamentos
+  (id, produtor_id, especie_id, dia_coleta, coleta_inicio, coleta_fim,
+   quantidade_prevista_kg, quantidade_reservada_kg, preco_kg, origem, aceita_entrega, rota_id, status)
+values
+  ('44444444-0000-0000-0000-000000000101', '11111111-0000-0000-0000-000000000001', '22222222-0000-0000-0000-000000000001',
+   (now() at time zone 'America/Belem')::date - 16, '06:00', '09:00', 30, 12, 13.00, 'rio Guamá', false, null, 'fechado'),
+  ('44444444-0000-0000-0000-000000000102', '11111111-0000-0000-0000-000000000001', '22222222-0000-0000-0000-000000000002',
+   (now() at time zone 'America/Belem')::date - 9, '06:00', '09:00', 20, 8, 16.00, 'rio Guamá', false, null, 'fechado'),
+  ('44444444-0000-0000-0000-000000000103', '11111111-0000-0000-0000-000000000001', '22222222-0000-0000-0000-000000000002',
+   (now() at time zone 'America/Belem')::date - 2, '06:00', '09:00', 20, 8, 16.00, 'rio Guamá', false, null, 'fechado');
+
+insert into public.reservas_agendadas
+  (id, agendamento_id, cliente_id, cliente_nome, cliente_telefone, quantidade_kg, preco_kg,
+   total_estimado, peso_real_kg, valor_produto, valor_taxa, total, status, criada_em, conferida_em, paga_em)
+values
+  ('66666666-0000-0000-0000-000000000101', '44444444-0000-0000-0000-000000000101', '55555555-0000-0000-0000-000000000001',
+   'Restaurante Exemplo', '91900000001', 12, 13.00, 171.60, 12, 156.00, 15.60, 171.60, 'retirada',
+   now() - interval '17 days', now() - interval '16 days', now() - interval '16 days'),
+  ('66666666-0000-0000-0000-000000000102', '44444444-0000-0000-0000-000000000102', '55555555-0000-0000-0000-000000000001',
+   'Restaurante Exemplo', '91900000001', 8, 16.00, 140.80, 8, 128.00, 12.80, 140.80, 'retirada',
+   now() - interval '10 days', now() - interval '9 days', now() - interval '9 days'),
+  ('66666666-0000-0000-0000-000000000103', '44444444-0000-0000-0000-000000000103', '55555555-0000-0000-0000-000000000001',
+   'Restaurante Exemplo', '91900000001', 8, 16.00, 140.80, 8, 128.00, 12.80, 140.80, 'retirada',
+   now() - interval '3 days', now() - interval '2 days', now() - interval '2 days');
+
+-- Pedido de amanhã: 20 kg de pescada amarela do agendamento aberto do Seu Raimundo
+insert into public.reservas_agendadas
+  (id, agendamento_id, cliente_id, cliente_nome, cliente_telefone, quantidade_kg, preco_kg, total_estimado, status)
+values
+  ('66666666-0000-0000-0000-000000000001', '44444444-0000-0000-0000-000000000001', '55555555-0000-0000-0000-000000000001',
+   'Restaurante Exemplo', '91900000001', 20, 13.00, 286.00, 'reservada');
+update public.agendamentos set quantidade_reservada_kg = quantidade_reservada_kg + 20
+ where id = '44444444-0000-0000-0000-000000000001';

@@ -28,6 +28,13 @@ export const CAMINHOS = {
   barco: "M3 14h18l-3 5H6l-3-5z M12 3v11 M12 4l6 7h-6",
   casa: "M4 11l8-7 8 7 M6 9.5V20h12V9.5 M10 20v-5h4v5",
   lista: "M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01",
+  menu: "M4 7h16 M4 12h16 M4 17h16",
+  escudo: "M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z M9.5 12l2 2 3.5-4",
+  ajuda: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M9.5 9a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7 M12 17h.01",
+  carteira: "M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z M4 10h16 M15 14h2",
+  documento: "M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v5h5 M9 13h6 M9 17h4",
+  adiantar: "M12 4v10 M8 10l4 4 4-4 M4 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 4 0",
+  lupa: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M16.5 16.5L20 20",
 } as const;
 
 export type NomeIcone = keyof typeof CAMINHOS;
@@ -37,18 +44,20 @@ export function Icone({
   tamanho = 22,
   className = "",
   espessura = 1.8,
+  preenchido = false,
 }: {
   nome: NomeIcone;
   tamanho?: number;
   className?: string;
   espessura?: number;
+  preenchido?: boolean;
 }) {
   return (
     <svg
       width={tamanho}
       height={tamanho}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={preenchido ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth={espessura}
       strokeLinecap="round"

@@ -195,6 +195,7 @@ Protótipo em **[cirfra.vercel.app](https://cirfra.vercel.app)**. O peixe de dem
 - [x] Código de 4 números com QR para a retirada, também na lista de Meus pedidos
 - [x] Fecha o Dia: o vendedor anuncia peixe inteiro pelo app ou pelo WhatsApp, o preço baixa até a hora marcada e a entrega é conferida com o código
 - [x] Perfil público do pescador
+- [x] App do pescador (demonstração, em `/pescador`): pedido de amanhã, confirmar ou avisar que o lote não sai, saldo disponível e a receber, adiantamento simulado de até R$ 100 para gelo e combustível, viagem do dia e regras do defeso
 - [x] Instala no celular como app, sem passar pela loja
 
 ## O que ainda não está pronto
