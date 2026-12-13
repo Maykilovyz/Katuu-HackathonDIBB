@@ -13,6 +13,7 @@ import { FotoOferta } from "@/components/FotoOferta";
 import { Topo } from "@/components/Topo";
 import { Icone } from "@/components/Icone";
 import { SELECT_RESERVA_AGENDADA } from "@/components/agendados";
+import { caminhoLote } from "@/lib/lote";
 import type { ReservaAgendadaComDetalhes, ReservaComOferta } from "@/lib/tipos";
 
 export function MinhasReservas() {
@@ -115,6 +116,16 @@ export function MinhasReservas() {
                       </p>
                     )}
                   </Link>
+                  {/* Detalhes do peixe + QR do lote (a mesma página que abre ao ler o QR) */}
+                  {r.status !== "cancelada" && (
+                    <Link
+                      href={caminhoLote(r.id)}
+                      className="mt-1.5 flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-borda bg-superficie px-4 text-base font-bold text-marinho hover:bg-azul-claro/40"
+                    >
+                      <Icone nome="peixe" tamanho={20} />
+                      Ver detalhes do peixe
+                    </Link>
+                  )}
                 </li>
               );
             })}

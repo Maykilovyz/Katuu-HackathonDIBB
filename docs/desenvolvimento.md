@@ -59,6 +59,7 @@ supabase/
   migrations/…_peixe_agendado.sql            espécies, rotas, agendamentos e reservas agendadas
   migrations/…_renovar_agendamentos_demo.sql agenda de demonstração sempre no futuro
   migrations/…_foto_especies.sql      foto de catálogo da espécie (ilustrativa; arquivos em web/public/peixes)
+  migrations/…_lote_publico.sql       lote_publico(reserva): ficha do peixe e andamento, sem dados pessoais
   migrations/…_area_pescador.sql      app do pescador: painel, confirmar pedido, avisar que não sai, adiantamento simulado
   seed.sql                                   só peixe: 5 pescadores e ribeirinhos, 3 espécies, 1 rota,
                                              7 agendamentos e 5 ofertas do Fecha o Dia
@@ -78,6 +79,7 @@ web/src/
     oferta/[id]/                    Fecha o Dia: detalhe + comprar
     reserva/[id]/                   Fecha o Dia: Pix, código de retirada, avaliação
     reservas/                       meus pedidos (agendados e Fecha o Dia, com o código na lista)
+    reservas/lote/[id]/             detalhes do peixe + QR do lote (público, função lote_publico)
     produtor/                       cadastro + painel do Fecha o Dia (pedidos ao vivo)
     produtor/nova-oferta/           "Que peixe sobrou hoje?": só peixe inteiro
     produtor/[id]/                  perfil público, o que está à venda, avaliações
@@ -132,6 +134,14 @@ Funções (todas `security definer`, chamadas pelo app com usuário anônimo log
 
 Migração `20261214010000_renovar_agendamentos_demo.sql`: cria `renovar_agendamentos_demo()` e faz o `renovar_vitrine_demo()` chamá-la, no mesmo job `renovar-vitrine-demo` (ver "Publicação").
 
+### Detalhes do peixe e QR do lote
+
+Migração `20261214040000_lote_publico.sql`, tela `web/src/app/reservas/lote/[id]/` (dentro de Meus pedidos).
+
+- `lote_publico(reserva)`: `security definer`, liberada para `anon`, devolve status, forma de entrega, quilos reservados e conferidos, datas de conferência e pagamento, dia/janela da coleta, origem, ponto, espécie (nome, foto, peso de cada peixe, defeso), pescador (nome e comunidade) e rota. **Não devolve** nome, telefone, endereço, código de retirada nem valores de quem comprou. O id da reserva é um uuid aleatório: só quem tem o QR chega nele.
+- Em Meus pedidos, cada pedido agendado (não cancelado) tem "Ver detalhes do peixe". O QR do pedido pago (`/pedido/[id]`) e o QR da página do lote contêm o endereço `/reservas/lote/<id>`: qualquer câmera de celular abre a ficha. O código de 4 números continua só na tela de quem comprou.
+- A página recarrega o andamento a cada 20 s (quem lê o QR não tem login, então não usa Realtime).
+
 ### App do pescador (demonstração)
 
 Migração `20261214030000_area_pescador.sql`, telas em `web/src/app/pescador/` (baseadas no PDF "Katuu – telas do app do pescador"). Os pescadores de demonstração não têm login: a pessoa escolhe um deles em `/pescador` e a escolha fica no aparelho (`localStorage`).
@@ -158,7 +168,7 @@ Migração `20261214030000_area_pescador.sql`, telas em `web/src/app/pescador/` 
 
 ```bash
 cd web
-npm run test:usabilidade            # 296 verificações em 2 celulares simulados
+npm run test:usabilidade            # 304 verificações em 2 celulares simulados
 npm run test:usabilidade:relatorio
 ```
 

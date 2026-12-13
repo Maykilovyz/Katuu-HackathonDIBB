@@ -145,7 +145,7 @@ Boa parte de quem vende e de quem compra na feira usa pouco o celular. Por isso:
 - **Nada some sem perguntar:** cancelar um pedido ou parar de vender pede confirmação.
 - **Internet fraca não trava a tela:** o app avisa o que aconteceu e o que fazer.
 
-Isso é medido, não só prometido: **296 verificações automáticas** em dois tamanhos de celular contam os toques de cada tarefa, conferem se o botão principal aparece sem rolar, o tamanho da letra e do toque e a acessibilidade. Também há um [roteiro para testar com pessoas de verdade](docs/teste-de-usabilidade.md).
+Isso é medido, não só prometido: **304 verificações automáticas** em dois tamanhos de celular contam os toques de cada tarefa, conferem se o botão principal aparece sem rolar, o tamanho da letra e do toque e a acessibilidade. Também há um [roteiro para testar com pessoas de verdade](docs/teste-de-usabilidade.md).
 
 ## Por que é diferente
 
@@ -193,6 +193,7 @@ Protótipo em **[cirfra.vercel.app](https://cirfra.vercel.app)**. O peixe de dem
 - [x] Conferência do lote simulada por um botão de demonstração, com o valor final pelo peso real
 - [x] Pix de teste depois da conferência, com a divisão entre pescador, entregador e Katuu
 - [x] Código de 4 números com QR para a retirada, também na lista de Meus pedidos
+- [x] Detalhes do peixe em Meus pedidos: QR do lote que, lido por qualquer celular, mostra o andamento e a ficha do peixe (espécie, peso, defeso, origem, pescador, coleta e entrega), sem dados de quem comprou
 - [x] Fecha o Dia: o vendedor anuncia peixe inteiro pelo app ou pelo WhatsApp, o preço baixa até a hora marcada e a entrega é conferida com o código
 - [x] Perfil público do pescador
 - [x] App do pescador (demonstração, em `/pescador`): pedido de amanhã, confirmar ou avisar que o lote não sai, saldo disponível e a receber, adiantamento simulado de até R$ 100 para gelo e combustível, viagem do dia e regras do defeso

@@ -10,6 +10,7 @@ import { divisaoPix, formatarJanela, rotuloDia, valoresEstimados } from "@/lib/a
 import { formatarQtd, formatarReais } from "@/lib/preco";
 import { useAgora } from "@/hooks/useAgora";
 import { FotoOferta } from "@/components/FotoOferta";
+import { caminhoLote, enderecoLote } from "@/lib/lote";
 import { Icone } from "@/components/Icone";
 import { Confirmar } from "@/components/Confirmar";
 import { LinhaDoTempo } from "@/components/LinhaDoTempo";
@@ -66,8 +67,9 @@ export function DetalhePedido() {
     };
   }, [id, carregar]);
 
-  // Depois de pagar: QR com o código, para o agente ler na retirada
-  const conteudoQr = reserva?.status === "paga" ? `KATUU-${reserva.codigo_retirada}-${reserva.id}` : null;
+  // Depois de pagar: QR do lote. Qualquer câmera abre /reservas/lote/<id> com o andamento
+  // e os detalhes do peixe (sem dados pessoais); o código de 4 números fica na tela.
+  const conteudoQr = reserva?.status === "paga" ? enderecoLote(reserva.id) : null;
   useEffect(() => {
     if (conteudoQr) QRCode.toDataURL(conteudoQr, { margin: 1, width: 240, color: { dark: "#06304f" } }).then(setQr);
   }, [conteudoQr]);
@@ -239,6 +241,12 @@ export function DetalhePedido() {
             ) : (
               <div className="relative mx-auto mt-4 size-44 rounded-2xl bg-marinho-escuro" />
             )}
+            <Link
+              href={caminhoLote(reserva.id)}
+              className="relative mt-4 inline-flex min-h-11 items-center gap-1 text-base font-bold text-branco underline underline-offset-4"
+            >
+              Ver detalhes do peixe
+            </Link>
           </section>
 
           <section className="cartao mt-3 p-5">
