@@ -136,7 +136,6 @@ export function ViagemPescador() {
       ) : (
         <section className="cartao mt-4 p-5">
           <p className="text-base font-bold text-tinta">Nenhuma viagem agendada para os próximos dias.</p>
-          <p className="mt-1 text-sm text-suave">Quando houver novo agendamento, o tempo até a coleta aparece aqui.</p>
         </section>
       )}
 
@@ -195,7 +194,7 @@ export function ViagemPescador() {
           </button>
         ) : (
           <div className="mt-4 text-center">
-            <p className="text-sm font-bold text-folha-forte">Etapas concluídas neste aparelho.</p>
+            <p className="text-sm font-bold text-folha-forte">Viagem concluída</p>
             <button
               type="button"
               onClick={() => atualizarEtapa(0)}
@@ -264,13 +263,9 @@ export function ViagemPescador() {
 
         {notaAtual > 0 && (
           <p role="status" className="mt-2 text-sm font-semibold text-azul">
-            Nota {notaAtual} de 5 salva neste aparelho (demonstração).
+            Nota {notaAtual} de 5
           </p>
         )}
-
-        <p className="mt-3 text-sm text-suave">
-          A nota vale para os dois lados: o comprador também avalia o lote. Entregas bem avaliadas ajudam a aumentar o limite do adiantamento (demonstração).
-        </p>
       </section>
     </main>
   );
